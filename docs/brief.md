@@ -145,7 +145,7 @@ file from the numbers in its `scripts/`. These rules amend sections 11 and 12:
   name. On a photo a mark stands on a paper, ink or dark plate. Warnings use the system colours: the brand has no red.
 - **Type:** Schibsted Grotesk 800/600/400 for words, Fragment Mono for numbers, sizes 13 · 15 · 17 · 20 · 26 · 40 ·
   64. The apps keep the system font (SF) as a chosen exception; the brand type is for the website, print and the
-  About windows. The brand repo carries Schibsted Grotesk's file; Fragment Mono's joins it before anything ships.
+  About windows. The brand repo carries both font files (`fonts/`, each with its OFL).
 - **App icons:** the mark on paper, flat, one background and one shape; macOS adds its own shape and glass. The `.icns`
   is built with `iconutil`; the layered `.icon` waits for Icon Composer, which needs Xcode (not installed).
 - **Motion:** one gel slides over another, linear, 400 to 800 ms; no bounce or spin; reduced motion keeps the still mark.
@@ -166,5 +166,6 @@ Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the l
   app's page is one such band and uses its gel only; the maker mark in the nav is the one exception.
 - **Download state:** the version and size come from CMDMX's latest GitHub release at build time; the page says it is
   not notarised yet and how to open it. Links name their app ("Download CMDMX 0.13").
-- **Fonts:** Schibsted Grotesk is served from `site/fonts/` (woff2 made at build). Fragment Mono still loads from Google
-  Fonts until its file is in `fonts/`; that must change before the site goes live.
+- **Fonts:** both faces are served from `site/fonts/` as woff2, made at build from `fonts/`; no page of the site loads a
+  font service, the brand book's copy (`brand.html`) included. Fragment Mono Regular came from the Google Fonts
+  repository (`ofl/fragmentmono`, version 1.011, SIL OFL) on 2026-12-19.

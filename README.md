@@ -21,7 +21,7 @@ says what it does: two faders, a lens, now and next. Colourmotion itself is the 
 - `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the book (`book.py`), the
   website (`site.py`).
 - `site/`: the website for colourmotion.nl, made by `site.py`; only `site/img/` (the apps' own pictures) is put there by hand.
-- `fonts/`: Schibsted Grotesk, the brand type.
+- `fonts/`: Schibsted Grotesk and Fragment Mono, the brand type, each with its licence.
 - `docs/`: the brief, the research and the critic's input; `STATE.md` and `DECISIONS.md` track the work.
 
 Never edit a master by hand: change the numbers in `scripts/` and rebuild, on macOS:
@@ -33,6 +33,6 @@ pip install fonttools brotli
 
 ## Licence
 
-Schibsted Grotesk is under the SIL Open Font License 1.1 (`fonts/OFL.txt`). The marks, names and scripts have no
+Schibsted Grotesk and Fragment Mono are under the SIL Open Font License 1.1 (`fonts/OFL.txt`, `fonts/FragmentMono-OFL.txt`). The marks, names and scripts have no
 licence yet: until one is chosen, all rights are reserved. Please do not use the marks for anything that is not one
 of these apps.

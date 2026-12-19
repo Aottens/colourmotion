@@ -141,7 +141,7 @@ def page():
 <div class="spec" style="font-weight:600;font-size:26px">Fade the front wash</div><p class="mono">Schibsted Grotesk 600 · headings, buttons</p>
 <div class="spec" style="font-size:17px">The console keeps running when a cable comes loose: it holds the last good frame and says so.</div><p class="mono">Schibsted Grotesk 400 · body, 17 px, 68 characters a line</p></div>
 <div><div class="spec mono" style="font-size:22px">Cue 12.5 · 3.0 s · L115 · 85 %</div><p class="mono">Fragment Mono · numbers: cues, times, gels, levels</p>
-<p>Both typefaces are under the SIL Open Font License. Sizes step 13 · 15 · 17 · 20 · 26 · 40 · 64. Words in the apps stay in the system font (SF), a chosen exception: native Mac controls follow the platform. The brand type is for the website, print and the apps' About windows; the brand repository carries Schibsted Grotesk's font file, as the licence allows, so nothing depends on a font service; Fragment Mono's joins it before anything ships with it.</p></div></div>
+<p>Both typefaces are under the SIL Open Font License. Sizes step 13 · 15 · 17 · 20 · 26 · 40 · 64. Words in the apps stay in the system font (SF), a chosen exception: native Mac controls follow the platform. The brand type is for the website, print and the apps' About windows; the brand repository carries both font files, as the licence allows, and the website serves them itself, so nothing depends on a font service.</p></div></div>
 </div></section>
 
 <section><div class="in"><div class="num">05</div><h2>App icons</h2>

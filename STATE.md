@@ -12,14 +12,13 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   carries the domain's mail.
 
 ## Next
-1. Before the site goes live: Fragment Mono's font file into `fonts/` (SIL OFL) and served from `site/fonts/`, so no
-   page loads from Google Fonts; then the hosting (below) and the owner's word on the moment.
+1. Before the site goes live: the hosting (below) and the owner's word on the moment. Both fonts are served from the
+   site itself now; no page loads a font service.
 2. Social and og images, a one-pager, a slide template, the desk badge.
 3. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
 - The text of "Made where it is used" on the home page, in their own words (sample text now, marked in `site.py`).
-- Downloading Fragment Mono from its source (the Google Fonts repository on GitHub) into `fonts/`.
 - Where the site is served: the owner's own Hetzner server (as their other site, deployed from GitHub) or GitHub
   Pages. Either way the mail must keep working: move the MX to its own host name first.
 - A licence for the marks and scripts (all rights reserved until then; CMDMX IDEA-21 is the same question).

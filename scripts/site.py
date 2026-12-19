@@ -74,7 +74,9 @@ LEDE = "A lighting console, a 3D view of the rig and a presentation app. Each do
 MAKER = ("Made where it is used", "Colourmotion is built by someone who runs the light on Sunday mornings, tested on a real rig before it is called done. "
          f'The code is on <a href="{GH}CMDMX">GitHub</a>; every change starts as a written spec with numbered checks.')
 
-CSS = f"""@font-face{{font-family:"Schibsted Grotesk";src:url(fonts/SchibstedGrotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}}
+FONTS = [("SchibstedGrotesk", "Schibsted Grotesk", "400 900", "OFL.txt"), ("FragmentMono-Regular", "Fragment Mono", "400", "FragmentMono-OFL.txt")]
+FACE = "".join(f'@font-face{{font-family:"{n}";src:url(fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}' for f, n, w, _ in FONTS)
+CSS = FACE + f"""
 :root{{color-scheme:light}}*{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:{P};color:{INK};font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}}
 a{{color:inherit}}a:focus-visible{{outline:3px solid {INK};outline-offset:3px;border-radius:2px}}
@@ -125,7 +127,6 @@ def page(fn, title, desc, body, cur=None):
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <nav class="w" aria-label="Main"><div class="in"><a class="home" href="index.html" aria-label="Colourmotion, home">{r("lockup-colourmotion.svg")}</a><span class="sp"></span>{nav}<a href="{GH}">GitHub</a></div></nav>
 <main>{body}</main>
@@ -173,12 +174,16 @@ GELS = ["L115", "L132", "L128"]
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(OUT, "fonts"), exist_ok=True)
-    f = TTFont(os.path.join(ROOT, "fonts", "SchibstedGrotesk.ttf"))
-    f.flavor = "woff2"  # needs brotli
-    f.save(os.path.join(OUT, "fonts", "SchibstedGrotesk.woff2"))
-    shutil.copy(os.path.join(ROOT, "fonts", "OFL.txt"), os.path.join(OUT, "fonts", "OFL.txt"))
+    for fn, _, _, lic in FONTS:  # served from the site itself: no page loads a font service
+        f = TTFont(os.path.join(ROOT, "fonts", fn + ".ttf"), recalcTimestamp=False)
+        f.flavor = "woff2"  # needs brotli
+        f.save(os.path.join(OUT, "fonts", fn + ".woff2"))
+        shutil.copy(os.path.join(ROOT, "fonts", lic), os.path.join(OUT, "fonts", lic))
     shutil.copy(os.path.join(M, "colourmotion-small.svg"), os.path.join(OUT, "favicon.svg"))
-    shutil.copy(os.path.join(ROOT, "index.html"), os.path.join(OUT, "brand.html"))
+    book, n = re.subn(r'<link rel="preconnect" href="https://fonts.googleapis.com">.*?rel="stylesheet">', f"<style>{FACE}</style>",
+                      open(os.path.join(ROOT, "index.html")).read(), flags=re.S)
+    assert n == 1, "the book's font link changed"
+    open(os.path.join(OUT, "brand.html"), "w").write(book)
     home()
     for a, gel in zip(APPS, GELS):
         app(a, gel)
@@ -187,4 +192,5 @@ if __name__ == "__main__":
         for l in re.findall(r'(?:href|src)="([^":#]+)"', open(os.path.join(OUT, p)).read()):
             assert os.path.exists(os.path.join(OUT, l)), f"{p}: {l}"
     assert len(pages) == 5, pages
+    assert not [p for p in pages if "googleapis" in open(os.path.join(OUT, p)).read()], "a page loads a font service"
     print("ok site/", sorted(pages), "CMDMX", VER or "release unknown")
