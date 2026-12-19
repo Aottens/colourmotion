@@ -47,7 +47,7 @@ APPS = [
               "Needs macOS 14 or later, on Apple Silicon or Intel. It is not notarised yet: the first time, right-click the app and choose Open, or on macOS 15 and later use Open Anyway in Privacy & Security.")),
     dict(k="cmdmxviz", n="CMDMXVIZ", w="the rig in 3D", s="Preview, inside CMDMX",
          t="Every lamp lit by the DMX it gets from CMDMX. Bring the plot in as MVR; haze, gobos and trusses come with it.",
-         a=[], alt="CMDMXVIZ: six lamps from an MVR plot light a stage floor in warm white",
+         a=[], alt="CMDMXVIZ: a stage under three trusses, its moving heads in warm white and amber, beams through haze",
          feats=[("Light from CMDMX", "Each lamp is drawn from the DMX it receives, so what you see is what the console sends."),
                 ("The plot", "Fixtures, trusses and stage parts come in from an MVR file, in the places the plot gives them."),
                 ("The room", "Haze, gobos and house light, so a cue can be judged before anyone is in the building.")],
