@@ -6,6 +6,21 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 
 ---
 
+## 2026-12-19 — Any stage, Mac first and Windows later (owner)
+
+**Decision:** Colourmotion names no market. It is for anyone who runs light, on any stage, and aims in time at large
+shows, beside the big makers of the field. The apps are on the Mac now and come to Windows later (CMDMX too, not only
+CMVERSE). The professional LD becomes the first reader the brand must pass; churches, schools and small venues are no
+longer named on the site or in the brief.
+
+**Alternatives considered:** the audience of brief section 3 as it was (the volunteer at a church or small venue first,
+from the inside out); keep the site's line "for churches, schools and small venues".
+
+**Reasoning:** the owner does not want the apps placed in a niche; naming churches tells a professional the tool is
+not for them, while Easy mode still serves whoever takes the desk.
+
+**Reversal trigger:** the owner chooses a market to lead with.
+
 ## 2026-12-19 — The website, round 2: plain words first (owner)
 
 **Decision:** after a review by four readers (a volunteer, a technical lead, a professional LD, a casual visitor) the

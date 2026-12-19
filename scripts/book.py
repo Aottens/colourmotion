@@ -93,7 +93,7 @@ def page():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Fragment+Mono&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header><div class="in"><div class="num">Brand book · draft 1 · December 2026</div><h1>Colourmotion</h1>
-<p class="lede">Three Mac apps for light and pictures in a room: a console, a visualiser and a presentation app. Their marks come from the swatch book every lighting person keeps in a pocket: one LEE gel per app, cut where the app does its work.</p>
+<p class="lede">Three apps for light and pictures in a room, on the Mac first: a console, a visualiser and a presentation app. Their marks come from the swatch book every lighting person keeps in a pocket: one LEE gel per app, cut where the app does its work.</p>
 <div class="lk" style="background:{P};padding-left:0">{r("lockup-colourmotion.svg")}</div></div></header>
 
 <section><div class="in"><div class="num">01</div><h2>The marks</h2>

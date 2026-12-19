@@ -7,29 +7,31 @@ system, applications) is checked against. Research: `docs/research/brand-ecosyst
 repo's `DECISIONS.md`.
 
 ## 1. In one paragraph
-Colourmotion makes three Mac apps for people who run light and pictures at live events: **CMDMX**, a lighting console;
+Colourmotion makes three apps for people who run light and pictures at live events, on the Mac now and on Windows later: **CMDMX**, a lighting console;
 **CMDMXVIZ**, a 3D view of the rig; **CMVERSE**, a presentation program. Each runs alone and does its whole job; together
-they know each other. They are open, built to keep running when something fails, and made for the Mac. The brand has to
-say that in one look: tools you can trust on a Sunday morning and at a festival, made with care by someone who uses them.
+they know each other. They are open, built to keep running when something fails, and made for the Mac first. The brand
+has to say that in one look: tools you can trust on any stage, from a small room to a big show, made with care by someone
+who uses them. The aim is to stand among the big makers of the field, not in a niche of it (owner, 2026-12-19).
 
 ## 2. What we offer (the promises the brand carries)
 | Promise | What is true today | What the brand may claim |
 | --- | --- | --- |
 | **Show-proof** | The engine runs in its own process; killing the app mid-show dropped no DMX frame; output holds the last good frame on any error. | "It keeps running." Never "never fails". |
 | **Open** | Open source; GDTF, MVR, QLC+ fixtures; MIDI and OSC from any maker; works beside other makers' products. | Open formats, open code, no lock-in. |
-| **Mac-native** | SwiftUI app, Apple Silicon and Intel; CMVERSE also comes to Windows later. | Made for the Mac first. |
+| **Mac first** | SwiftUI app, Apple Silicon and Intel; Windows comes later (owner, 2026-12-19). | On the Mac now, Windows later. |
 | **A way of working** | CMDMX follows the workflow Titan operators know (descriptive mention only, BRD-25). | Familiar to people who learnt on a big desk. Never their name or look in the brand. |
 | **Alone and together** | Each app is complete without the others (DECISIONS 2026-12-16). | A family you can adopt in part. |
 | **Approachable** | Easy mode for volunteers; programming by asking the assistant; a manual in plain words. | Serious tools a volunteer can use. |
 
 ## 3. Audience
-From the inside out:
-1. **The volunteer** at a church or small venue: runs the service in Easy mode or from one cue list. Wants calm, clear,
-   nothing that looks dangerous. Must not feel the brand is for someone else.
-2. **The technical lead** of a church, school or theatre: programs the show at home, sets up the rig, trains volunteers.
+Anyone who runs light, on any stage; no market is named (owner, 2026-12-19: not churches, schools or small venues in
+particular). The aim is large shows in time, beside the big makers. The readers the brand must pass:
+1. **The freelance or professional LD:** knows Titan, grandMA or Onyx. Judges in seconds whether a tool is a toy.
+   This is the bar: the brand must pass it first.
+2. **The technical lead** of a venue, a company or a house of worship: programs the show, sets up the rig, trains others.
    Chooses the software. Judges by trust and by how much time it saves.
-3. **The freelance or professional LD** on a Mac: knows Titan, grandMA or Onyx. Judges in seconds whether a tool is a toy.
-   The brand must pass that test, or the first two never hear about it from them.
+3. **Whoever takes the desk** without being a lighting operator: runs the show in Easy mode or from one cue list. Wants
+   calm, clear, nothing that looks dangerous. Must not feel the brand is for someone else.
 4. **The maker community**: people who build the open desk, contribute fixtures and code. Want to see the craft.
 
 ## 4. Character: nuchter, precies, speels
@@ -157,9 +159,9 @@ file from the numbers in its `scripts/`. These rules amend sections 11 and 12:
 ## 14. The website: the swatch book (owner, 2026-12-19; phase 7)
 Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the light table; C, the dark cue list (cut).
 `scripts/site.py` makes `site/` (index, cmdmx, cmdmxviz, cmverse, brand); `site/img/` holds the products' own pictures.
-- **Says:** one line ("A lighting console for the Mac, with the stage in 3D."), who it is for (churches, schools,
-  small venues, whoever runs the light), and that it is a preview. The home page is in plain words for the volunteer:
-  no protocol names, no DMX frames, no gel numbers; Easy mode has its own block under the cue list. The technical
+- **Says:** one line ("A lighting console, with the stage in 3D."), who it is for (anyone who runs light, on any
+  stage; Mac now, Windows later), and that it is a preview. No market is named. The home page is in plain words:
+  no protocol names, no DMX frames, no gel numbers; Easy mode has its own block after the bands. The technical
   detail is on the app pages, with a "What you need" block on CMDMX's. Per app where it stands, honestly: CMDMX a
   preview, CMDMXVIZ inside it, CMVERSE coming, in the future tense (its picture is captioned as a sketch). Each picture
   opens at full size. English. Not on the site until true: "open source" (no licence yet), a price;
