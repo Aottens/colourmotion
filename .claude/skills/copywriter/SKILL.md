@@ -30,7 +30,8 @@ saying anything that is not true.
 - **Not literal.** Do not translate a feature list into sentences. Find the one thing a reader should feel on each
   page, lead with it, and let the details carry it after. One idea per sentence; verbs over nouns; a real number over
   an adjective. A number goes in only when it sets the product apart: a standard value that every
-  console has (40 Hz DMX refresh, 512 channels a universe) tells a professional nothing and reads as padding.
+  console has (40 Hz DMX refresh, 512 channels a universe) tells a professional nothing and reads as padding. Test-bench detail
+  (how many lamps a test rig had) is proof for whoever asks, on the app page or in the repo, not copy for the home page.
 - **Craft rules.** British spelling (colour, notarised). No rule-of-three lists (BAN-12). Do the swap test: if a
   sentence still holds with a competitor's name in it, rewrite it (BAN-11). No em dashes. Never Titan's name (BRD-25).
 - **Status is honest and short.** It is a preview, it is on the Mac now, Windows comes later. Say it once, where it
