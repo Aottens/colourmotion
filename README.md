@@ -1,0 +1,35 @@
+# Colourmotion
+
+The brand of the Colourmotion apps: **CMDMX** (a lighting console), **CMDMXVIZ** (its 3D visualiser) and
+**CMVERSE** (slides and song lyrics). One family, endorsed: "CMDMX by Colourmotion".
+
+The idea is the gel book: a swatch card held up to the light. Each app is one card in one LEE gel, with a cut that
+says what it does: two faders, a lens, now and next. Colourmotion itself is the row of cards.
+
+| App | Gel | Colour |
+| --- | --- | --- |
+| CMDMX | L115 | `#039773` |
+| CMDMXVIZ | L132 | `#0287d1` |
+| CMVERSE | L128 | `#cd4f68` |
+
+**The brand book** is [`index.html`](index.html): marks, lockups, colour, type, icons, motion, voice and what not to do.
+
+## Files
+
+- `masters/`: every mark in colour, ink (`-ink`) and white (`-paper`), a 16 px cut (`-16`), wordmarks, lockups long
+  and short, an icon SVG, a 1024 px PNG and an `.icns` per app.
+- `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the book (`book.py`).
+- `fonts/`: Schibsted Grotesk, the brand type.
+
+Never edit a master by hand: change the numbers in `scripts/` and rebuild, on macOS:
+
+```sh
+pip install fonttools
+./build.sh
+```
+
+## Licence
+
+Schibsted Grotesk is under the SIL Open Font License 1.1 (`fonts/OFL.txt`). The marks, names and scripts have no
+licence yet: until one is chosen, all rights are reserved. Please do not use the marks for anything that is not one
+of these apps.
