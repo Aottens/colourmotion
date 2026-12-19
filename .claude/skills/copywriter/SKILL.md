@@ -34,6 +34,16 @@ saying anything that is not true.
   (how many lamps a test rig had) is proof for whoever asks, on the app page or in the repo, not copy for the home page.
 - **Craft rules.** British spelling (colour, notarised). No rule-of-three lists (BAN-12). Do the swap test: if a
   sentence still holds with a competitor's name in it, rewrite it (BAN-11). No em dashes. Never Titan's name (BRD-25).
+- **Not AI.** The owner found the first site "too AI" (2026-12-19). These patterns made it so; none may return:
+  - the colon explainer, a claim then ": its explanation", sentence after sentence;
+  - synonyms to dodge repeating a word (lamp, kinds of lamp, the part that talks to the lamps): say "fixture" every time;
+  - trade words translated into child's words ("a list of looks" for a cue list): use the trade's word, unexplained;
+  - a disclaimer on every promise ("for now", "if you want it", "perhaps", "(see below)");
+  - flat emphasis: every sentence the same length and weight, none that takes a stand;
+  - one fact said in three places;
+  - phrases a native speaker would not say ("runs apart from").
+  Write in verbs and things people do (busk, clone, hand over), let one short sentence per block land, and read the
+  page aloud before it goes to the owner. The best raw material is the owner's own words, not the specs: ask for them.
 - **Status is honest and short.** It is a preview, it is on the Mac now, Windows comes later. Say it once, where it
   matters, without apology.
 
