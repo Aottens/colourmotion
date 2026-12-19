@@ -29,7 +29,8 @@ saying anything that is not true.
   source"), dates, user numbers or quotes until the owner has given them.
 - **Not literal.** Do not translate a feature list into sentences. Find the one thing a reader should feel on each
   page, lead with it, and let the details carry it after. One idea per sentence; verbs over nouns; a real number over
-  an adjective.
+  an adjective. A number goes in only when it sets the product apart: a standard value that every
+  console has (40 Hz DMX refresh, 512 channels a universe) tells a professional nothing and reads as padding.
 - **Craft rules.** British spelling (colour, notarised). No rule-of-three lists (BAN-12). Do the swap test: if a
   sentence still holds with a competitor's name in it, rewrite it (BAN-11). No em dashes. Never Titan's name (BRD-25).
 - **Status is honest and short.** It is a preview, it is on the Mac now, Windows comes later. Say it once, where it
