@@ -107,7 +107,7 @@ def page():
 <li>Cuts are holes: whatever is behind the mark shows through.</li>
 <li>Clear space: 4 units on every side of the card, a quarter of its width. Nothing enters it.</li></ul>
 <h3>Sizes</h3><ul>
-<li>Sizes count the 32-grid square, not the card. From 32 px with the rivet, below that without. Smallest: 16 px.</li>
+<li>Sizes count the 32-grid square, not the card. Its edges sit on even units: whole pixels at every multiple of 16 px. The rivet's top and bottom sit on odd units: sharp at multiples of 32 px, half a pixel soft at 48 px, which is accepted. From 32 px with the rivet; at 24 px it is 1.5 px across and drops. Smallest: 16 px.</li>
 <li>Colourmotion from 48 px is the three cards in a row, 2 units apart. Below 48 px it is the blank card in ink with its own maker hole, Ø 4 at (12, 8): at 16 px each app has a cut and no hole, the maker a hole and no cut.</li></ul></div></div>
 <h3>At size</h3>{sizes(P, "")}<div style="height:10px"></div>{sizes(DK, "p")}</div></section>
 
