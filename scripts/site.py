@@ -28,50 +28,71 @@ def release():
 VER, MB = release()
 VS = ".".join(VER.split(".")[:2]) if VER else ""
 DLTXT = f"Download CMDMX {VS}".strip()
-DLSTAT = f"Preview {VS} · macOS 14+" + (f" · {MB} MB" if MB else "") + " · not notarised yet"
+DLSTAT = f"Preview {VS} · macOS 14+" + (f" · {MB} MB" if MB else "")
 
-# key, name, what it is, one sentence, status, (button text, url) first is the main one, picture alt, page text
+# key, name, what it is, home sentence (plain words), page sentence, status, (button text, url) first is the main one,
+# picture alt, page text; "needs" is the what-you-need block
 APPS = [
-    dict(k="cmdmx", n="CMDMX", w="the console", s=DLSTAT,
+    dict(k="cmdmx", n="CMDMX", w="the light console", s=DLSTAT,
+         p="Set up the lights once, then run the evening from a list of looks or a few big buttons.",
          t="Program a show once, then run it from a cue list, a MIDI controller, or both. Output at 40 Hz over Art-Net, sACN or USB.",
          a=[(DLTXT, DL), ("CMDMX manual", MANUAL)],
          alt="The CMDMX main screen: groups, colour palettes in LEE gels, keypad, playback faders and a cue list",
-         feats=[("Output", "Art-Net, sACN and ENTTEC-Pro-compatible USB at 40 Hz. The engine runs as its own process: if the app hangs, the DMX keeps flowing."),
+         lead=("Easy mode, for whoever is on the desk",
+               "Not everyone who runs the lights is a lighting operator. Whoever knows the rig prepares a screen of a few large buttons: "
+               "the looks of the evening, Go for the cue list, perhaps a master and blackout. The volunteer sees only those buttons, "
+               f'with nothing to break, on the Mac or in a browser on an iPad. <a href="{MANUAL}easy.html">Easy mode in the manual</a>'),
+         feats=[("Output", "Art-Net, sACN and ENTTEC-Pro-compatible USB at 40 Hz. The engine runs as its own process: if the app hangs, the DMX keeps flowing and the lamps stay as they were."),
                 ("Fixtures", "About 1800 types from the QLC+ library, GDTF import, a profile editor, and MVR plots in and out."),
                 ("Programming", "A command line, wheels, palettes with LEE gels, fan and blind, and 100 steps of undo. It works the way people who learnt on a big desk expect."),
                 ("Playback", "Cue lists with tracking, chases, masters, fader modes and move in dark."),
                 ("Effects", "Shapes, step and pixel effects in layers, and zones that lay video, NDI and stills over the rig."),
                 ("Control", "Any MIDI or OSC device by learning, motor faders, Stream Decks, a TouchOSC layout, and a phone for patching."),
-                ("For the crew", "Easy mode for volunteers, a second Mac on the same console, and programming by asking Claude.")],
-         get=("Under active development and not yet trusted for a full show: it has run a real 56-fixture rig, and the first Sunday service on it comes next. "
-              "Needs macOS 14 or later, on Apple Silicon or Intel. It is not notarised yet: the first time, right-click the app and choose Open, or on macOS 15 and later use Open Anyway in Privacy & Security.")),
+                ("For the crew", "A second Mac on the same console, and, if you want it, programming by asking an assistant (see below).")],
+         needs=[("A Mac", "macOS 14 or later, Apple Silicon or Intel. There is no Windows version."),
+                ("A way to the lamps", "An ENTTEC-Pro-compatible USB interface, or an Art-Net or sACN node on the network. "
+                 "Every universe you patch goes out on Art-Net and sACN; a USB interface carries one universe each."),
+                ("Nothing else", "No account and no internet connection for the console itself."),
+                ("Asking an assistant (optional)", "Claude Desktop or Claude Code on the same Mac, and so a Claude account. It sends the same commands "
+                 "the console does, and Undo takes back what you do not want.")],
+         get=("A preview, built in the open. It has run a real rig of 56 lamps, and a full Sunday service on it is next: until then, keep the desk you have at hand. "
+              "The first time you open it, macOS asks whether you trust it, because it is not notarised yet: right-click the app and choose Open, "
+              "or on macOS 15 and later use Open Anyway in Privacy &amp; Security.")),
     dict(k="cmdmxviz", n="CMDMXVIZ", w="the rig in 3D", s="Preview, inside CMDMX",
+         p="See the light on a 3D model of the stage before anyone is in the building.",
          t="Every lamp lit by the DMX it gets from CMDMX. Bring the plot in as MVR; haze, gobos and trusses come with it.",
          a=[], alt="CMDMXVIZ: a stage under three trusses, its moving heads in warm white and amber, beams through haze",
          feats=[("Light from CMDMX", "Each lamp is drawn from the DMX it receives, so what you see is what the console sends."),
                 ("The plot", "Fixtures, trusses and stage parts come in from an MVR file, in the places the plot gives them."),
                 ("The room", "Haze, gobos and house light, so a cue can be judged before anyone is in the building.")],
          get="A preview that comes with CMDMX: there is nothing separate to download. Open CMDMX and its 3D view is there."),
-    dict(k="cmverse", n="CMVERSE", w="the presentation app", s="In the making · no download yet",
+    dict(k="cmverse", n="CMVERSE", w="the presentation app", s="Coming · no download yet",
+         p="Coming: songs and slides on every screen in the room.",
          t="Songs and slides on every screen in the room, each in its own layout. One GO, and one key back from every mistake.",
          a=[("Follow CMVERSE on GitHub", GH + "CMVERSE")],
          alt="A sketch of the CMVERSE main window: a service order, the verses of a song, and what is on each screen",
          sketch=True,
          feats=[("Songs", "One database in your own OneDrive or Google Drive, found by any word."),
-                ("Preparing", "At home, on a Mac or on Windows, from a Planning Center plan, with PowerPoint files."),
+                ("Preparing", "At home, from a Planning Center plan, with PowerPoint files."),
                 ("Live", "One GO button, a clear per layer, Black and Logo, and one key back from every mistake."),
                 ("Screens", "A layout per screen: a lower third for the stream, the next line for the stage, wide pictures."),
                 ("Outputs", "Displays and NDI with transparency; later Blackmagic SDI with fill and key."),
                 ("Light", "Every verse and chorus can send MIDI and OSC, to CMDMX or to any other desk.")],
-         get="There is no program to download yet: the first song is on a screen, and the first service at its home venue comes when the three build phases are done. Mac first, Windows later."),
+         get="There is no program to download yet. It already puts a first song on a screen; the first real service follows when it is finished. "
+             "It comes for the Mac first; a Windows version follows later."),
 ]
-FACTS = [("0", f'DMX frames dropped when the console was killed mid-show: the engine runs on its own and holds the last good frame. <a href="{GH}CMDMX#status">Where this comes from</a>'),
-         ("≈ 1800", "fixture types from the QLC+ library; GDTF and MVR plots in and out."),
-         ("MIDI · OSC", "from any maker: a CMVERSE chorus can call a CMDMX cue.")]
-H1 = "Three Mac apps for the light and the screens in a room."
-LEDE = "A lighting console, a 3D view of the rig and a presentation app. Each does its whole job alone; together they know each other."
+FACTS = [("Stays on", f'If the app hangs or crashes, the light stays as it was: the part that talks to the lamps runs on its own. '
+                      f'In a test, quitting the app by force mid-show, not one signal to the lamps was lost. <a href="{GH}CMDMX#status">How that was tested</a>'),
+         ("≈ 1800", "kinds of lamp it already knows, from the free QLC+ library; more can be added."),
+         ("Together", "Coming with CMVERSE: a song that starts a light cue in CMDMX. Each will also work with other makers' gear.")]
+H1 = "A lighting console for the Mac, with the stage in 3D."
+LEDE = "For churches, schools and small venues, and for whoever runs the light on the night. A presentation app is on the way."
+READY = "A preview: it has run a real rig, not yet a full service, so keep the desk you have at hand for now."
+EASY = ("Easy for whoever is on the desk",
+        "The person who knows the rig prepares a screen of a few large buttons in CMDMX. The volunteer on Sunday sees only those, "
+        f'and nothing else of the console, on the Mac or on an iPad. <a href="cmdmx.html">Easy mode in CMDMX</a>')
 # ponytail: sample text until the owner writes their own (STATE.md)
-MAKER = ("Made where it is used", "Colourmotion is built by someone who runs the light on Sunday mornings, tested on a real rig before it is called done. "
+MAKER = ("Made where it is used", "Colourmotion is built by someone who runs the light on Sunday mornings, tested on a real rig. "
          f'The code is on <a href="{GH}CMDMX">GitHub</a>; every change starts as a written spec with numbered checks.')
 
 FONTS = [("SchibstedGrotesk", "Schibsted Grotesk", "400 900", "OFL.txt"), ("FragmentMono-Regular", "Fragment Mono", "400", "FragmentMono-OFL.txt")]
@@ -95,12 +116,12 @@ figure{{margin:0}}figure img{{display:block;width:100%;height:auto;border-radius
 .cues{{padding-block:16px 48px}}table{{width:100%;border-collapse:collapse;font-size:15px}}
 th{{font:13px "Fragment Mono",monospace;color:#55585b;text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #d9d8d1;font-weight:400}}
 td{{padding:16px 12px 16px 0;border-bottom:1px solid #d9d8d1;vertical-align:middle}}td.n{{font-family:"Fragment Mono",monospace;font-size:20px}}
-td svg{{width:44px;height:44px;display:block}}td b{{font-size:20px;letter-spacing:.02em}}td .q{{color:#55585b}}td .btn{{margin:0;white-space:nowrap}}
+td svg{{width:44px;height:44px;display:block}}td b{{font-size:20px;letter-spacing:.02em}}.q{{color:#55585b}}td .btn{{margin:0;white-space:nowrap}}
 .band .in{{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding-block:64px}}
-.gel{{font-family:"Fragment Mono",monospace;font-size:clamp(64px,9vw,96px);line-height:1;margin-bottom:18px}}.band .ic svg{{width:56px;height:56px;display:block;margin:0 0 8px -7px}}
+.gel{{font:13px "Fragment Mono",monospace;color:#55585b;margin-bottom:10px}}.band .ic svg{{width:56px;height:56px;display:block;margin:0 0 8px -7px}}
 .facts .in{{display:grid;grid-template-columns:7fr 5fr;gap:24px 48px;padding-block:64px 32px}}.facts .in>div{{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:baseline}}
 .facts .in>div:first-child{{grid-row:span 2;display:block}}.facts b{{font:26px "Fragment Mono",monospace;white-space:nowrap}}.facts p{{margin:0}}
-.facts .in>div:first-child b{{font-size:clamp(80px,12vw,120px);line-height:1;display:block;margin-bottom:12px}}.facts .in>div:first-child p{{font-size:20px}}
+.facts .in>div:first-child b{{font-size:clamp(48px,8vw,88px);line-height:1;display:block;margin-bottom:12px}}.facts .in>div:first-child p{{font-size:20px}}
 .maker .in{{display:grid;grid-template-columns:5fr 7fr;gap:48px;padding-block:32px 72px}}
 .feats .in{{padding-block:64px}}dl{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin:0}}dt{{font-weight:800;font-size:20px}}dd{{margin:4px 0 0;max-width:52ch}}
 .get .in{{padding-block:8px 72px;display:grid;grid-template-columns:5fr 7fr;gap:48px}}
@@ -114,7 +135,7 @@ footer a:focus-visible{{outline-color:{P}}}
  td{{padding:0;border:0}}td:nth-child(n+4){{grid-column:1/-1}}td .btn{{white-space:normal}}}}
 """
 
-IMG = lambda a, cls="": (f'<figure{cls}><img src="img/{a["k"]}.jpg" alt="{a["alt"]}" loading="lazy">'
+IMG = lambda a, cls="": (f'<figure{cls}><a href="img/{a["k"]}.jpg"><img src="img/{a["k"]}.jpg" alt="{a["alt"]}" loading="lazy"></a>'
                          + ("<figcaption>A sketch: there is no program to download yet.</figcaption>" if a.get("sketch") else "") + "</figure>")
 GO = lambda a: f'<a class="btn" href="{a["a"][0][1]}">{a["a"][0][0]}</a>' if a["a"] else '<span class="mono">with CMDMX</span>'
 BTNS = lambda a: ("".join(f'<a class="btn{" f" if i == 0 else ""}" href="{u}">{t}</a>' for i, (t, u) in enumerate(a["a"]))
@@ -141,31 +162,37 @@ def facts():
 
 def home():
     rows = "".join(
-        f'<tr><td class="n">{i}</td><td>{r(a["k"] + ".svg")}</td><td><b><a href="{a["k"]}.html">{a["n"]}</a></b><br><span class="mono q">{gel} · {a["w"]}</span></td>'
-        f'<td>{a["t"]}</td><td class="mono">{a["s"]}</td><td>{GO(a)}</td></tr>'
-        for i, (a, gel) in enumerate(zip(APPS, GELS), 1))
+        f'<tr><td class="n">{i}</td><td>{r(a["k"] + ".svg")}</td><td><b><a href="{a["k"]}.html">{a["n"]}</a></b><br><span class="mono q">{a["w"]}</span></td>'
+        f'<td>{a["p"]}</td><td class="mono">{a["s"]}</td><td>{GO(a)}</td></tr>'
+        for i, a in enumerate(APPS, 1))
     bands = "".join(
-        f'<section class="band w" style="background:{STEPS[a["k"]][0]}"><div class="in"><div><div class="gel">{gel}</div><span class="ic">{r(a["k"] + ".svg")}</span>'
-        f'<h3><a href="{a["k"]}.html">{a["n"]}</a></h3><div class="mono">{a["w"]} · {a["s"]}</div><p style="margin-top:12px">{a["t"]}</p>{BTNS(a)}'
+        f'<section class="band w" style="background:{STEPS[a["k"]][0]}"><div class="in"><div><span class="ic">{r(a["k"] + ".svg")}</span>'
+        f'<h3><a href="{a["k"]}.html">{a["n"]}</a></h3><div class="mono">{a["w"]} · {a["s"]}</div><div style="margin-top:6px">{BTNS(a)}</div>'
         f'<p style="margin-top:14px"><a href="{a["k"]}.html">More about {a["n"]}</a></p></div>{IMG(a)}</div></section>'
-        for a, gel in zip(APPS, GELS))
+        for a in APPS)
     body = (f'<header class="hero w"><div class="in"><div class="t"><h1>{H1}</h1><p class="lede">{LEDE}</p>'
-            f'<a class="btn f" href="{DL}">Download CMDMX</a><a class="btn" href="{GH}">The code on GitHub</a></div>'
-            f'<div class="cards" role="img" aria-label="The three cards: CMDMX in L115, CMDMXVIZ in L132, CMVERSE in L128">{r("colourmotion.svg")}</div></div></header>'
+            f'<a class="btn f" href="{DL}">{DLTXT}</a><a class="btn" href="{GH}">The code on GitHub</a><p class="mono q" style="margin-top:12px">{DLSTAT}</p><p>{READY}</p></div>'
+            f'<div class="cards" role="img" aria-label="The three cards: CMDMX in green, CMDMXVIZ in blue, CMVERSE in pink">{r("colourmotion.svg")}</div></div></header>'
             f'<section class="cues w" aria-label="The apps and where they stand"><div class="in"><table><thead><tr><th>Cue</th><th></th><th>App</th><th>Does</th><th>Status</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></section>'
+            f'<section class="maker w"><div class="in"><h2>{EASY[0]}</h2><p>{EASY[1]}</p></div></section>'
             f'{bands}{facts()}<section class="maker w"><div class="in"><h2>{MAKER[0]}</h2><p>{MAKER[1]}</p></div></section>')
-    page("index.html", "Colourmotion: CMDMX, CMDMXVIZ and CMVERSE", "Colourmotion makes three Mac apps for light and pictures in a room: "
-         "CMDMX, a lighting console; CMDMXVIZ, its 3D view of the rig; CMVERSE, a presentation app.", body)
+    page("index.html", "Colourmotion: CMDMX, CMDMXVIZ and CMVERSE", "Colourmotion makes CMDMX, a lighting console for the Mac, with CMDMXVIZ, "
+         "its 3D view of the stage, and CMVERSE, a presentation app on the way.", body)
+
+
+DL_ = lambda xs: "".join(f"<div><dt>{d}</dt><dd>{t}</dd></div>" for d, t in xs)
 
 
 def app(a, gel):
     tint = STEPS[a["k"]][0]
-    feats = "".join(f"<div><dt>{d}</dt><dd>{t}</dd></div>" for d, t in a["feats"])
-    body = (f'<header class="band w" style="background:{tint}"><div class="in"><div><div class="gel">{gel}</div><span class="ic">{r(a["k"] + ".svg")}</span>'
+    feats = DL_(a["feats"])
+    body = (f'<header class="band w" style="background:{tint}"><div class="in"><div><div class="gel">Gel {gel}</div><span class="ic">{r(a["k"] + ".svg")}</span>'
             f'<h1 style="font-size:clamp(36px,5vw,52px);margin-bottom:6px">{a["n"]}</h1><div class="mono">{a["w"]} · {a["s"]}</div>'
             f'<p class="lede" style="margin-top:14px;color:{INK}">{a["t"]}</p>{BTNS(a)}</div>{IMG(a)}</div></header>'
-            f'<section class="feats w"><div class="in"><h2>What it does</h2><dl>{feats}</dl></div></section>'
-            f'<section class="get w"><div class="in"><h2>Where it stands</h2><div><p>{a["get"]}</p>{BTNS(a)}'
+            + (f'<section class="maker w"><div class="in"><h2>{a["lead"][0]}</h2><p>{a["lead"][1]}</p></div></section>' if "lead" in a else "")
+            + f'<section class="feats w"><div class="in"><h2>What it does</h2><dl>{feats}</dl></div></section>'
+            + (f'<section class="feats w"><div class="in"><h2>What you need</h2><dl>{DL_(a["needs"])}</dl></div></section>' if "needs" in a else "")
+            + f'<section class="get w"><div class="in"><h2>Where it stands</h2><div><p>{a["get"]}</p>{BTNS(a)}'
             f'<p style="margin-top:14px"><a href="{GH}{"CMDMX" if a["k"] != "cmverse" else "CMVERSE"}">The code on GitHub</a></p></div></div></section>')
     page(a["k"] + ".html", f'{a["n"]}, {a["w"]} · Colourmotion', f'{a["n"]} by Colourmotion, {a["w"]}: {a["t"]}', body, a["k"])
 

@@ -157,14 +157,17 @@ file from the numbers in its `scripts/`. These rules amend sections 11 and 12:
 ## 14. The website: the swatch book (owner, 2026-12-19; phase 7)
 Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the light table; C, the dark cue list (cut).
 `scripts/site.py` makes `site/` (index, cmdmx, cmdmxviz, cmverse, brand); `site/img/` holds the products' own pictures.
-- **Says:** one line ("Three Mac apps for the light and the screens in a room."), then per app what it does with the
-  number in it and where it stands, honestly: CMDMX a preview, CMDMXVIZ inside it, CMVERSE no download yet (its
-  picture is captioned as a sketch). English. Not on the site until true: "open source" (no licence yet), a price;
+- **Says:** one line ("A lighting console for the Mac, with the stage in 3D."), who it is for (churches, schools,
+  small venues, whoever runs the light), and that it is a preview. The home page is in plain words for the volunteer:
+  no protocol names, no DMX frames, no gel numbers; Easy mode has its own block under the cue list. The technical
+  detail is on the app pages, with a "What you need" block on CMDMX's. Per app where it stands, honestly: CMDMX a
+  preview, CMDMXVIZ inside it, CMVERSE coming, in the future tense (its picture is captioned as a sketch). Each picture
+  opens at full size. English. Not on the site until true: "open source" (no licence yet), a price;
   never Titan's name (BRD-25).
 - **Layout:** paper ground; the head shows the row of three cards; a cue list (Cue, App, Does, Status) with every app's
-  state; per app a full-width band in its tint (OKLCH L 0.93) with ink text and the gel number in Fragment Mono. An
+  state; per app a full-width band in its tint (OKLCH L 0.93) with ink text; the gel number is a small Fragment Mono label on the app pages only. An
   app's page is one such band and uses its gel only; the maker mark in the nav is the one exception.
-- **Download state:** the version and size come from CMDMX's latest GitHub release at build time; the page says it is
+- **Download state:** the version and size come from CMDMX's latest GitHub release at build time; the app page says it is
   not notarised yet and how to open it. Links name their app ("Download CMDMX 0.13").
 - **Fonts:** both faces are served from `site/fonts/` as woff2, made at build from `fonts/`; no page of the site loads a
   font service, the brand book's copy (`brand.html`) included. Fragment Mono Regular came from the Google Fonts

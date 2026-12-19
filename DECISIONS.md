@@ -6,6 +6,22 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 
 ---
 
+## 2026-12-19 — The website, round 2: plain words first (owner)
+
+**Decision:** after a review by four readers (a volunteer, a technical lead, a professional LD, a casual visitor) the
+home page speaks plain words and says it is a preview; the jargon, the "What you need" block and the notarisation steps
+are on the app pages. The gel numbers become a small label on the app pages and leave the home page. The head line
+becomes "A lighting console for the Mac, with the stage in 3D." CMVERSE is spoken of in the future tense.
+
+**Alternatives considered:** keep the gel number large as the bands' headline (all four readers found it a riddle);
+drop the cue list or the bands (the critic found them repeating each other; the bands now carry no sentence).
+
+**Reasoning:** the volunteer and the casual visitor read the home page first and must not meet a spec sheet; the
+professional finds the detail one click away; "three Mac apps" was not true while CMDMXVIZ lives inside CMDMX and
+CMVERSE does not exist yet.
+
+**Reversal trigger:** the owner wants the gel number large again, or CMVERSE ships and the head line can name three apps.
+
 ## 2026-12-19 — The website: B, the swatch book (owner)
 
 **Decision:** colourmotion.nl is built as direction B of round 1 (https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH):

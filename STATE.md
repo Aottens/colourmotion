@@ -21,6 +21,10 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - The text of "Made where it is used" on the home page, in their own words (sample text now, marked in `site.py`).
 - Where the site is served: the owner's own Hetzner server (as their other site, deployed from GitHub) or GitHub
   Pages. Either way the mail must keep working: move the MX to its own host name first.
+- What the site may say about who makes it and how to reach them: a name, and a mail address (waits on the MX move).
+  All four readers asked for it, and for a way to follow CMVERSE that is not GitHub.
+- Price and licence of the apps (CMDMX IDEA-21): the site says neither until it is decided.
+- A Dutch version of the site, or English only.
 - A licence for the marks and scripts (all rights reserved until then; CMDMX IDEA-21 is the same question).
 - Comments on brand book draft 1 and on the site.
 
@@ -28,4 +32,5 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - `build.sh` needs a Python with fontTools and brotli (`pip install fonttools brotli`); `gh` gives the site CMDMX's
   latest version and size, and without it the site leaves them out.
 - The layered macOS `.icon` needs Icon Composer (Xcode), which is not installed; the `.icns` is built with `iconutil`.
-- Product work stays in its repo: CMDMX (VS8-02, BRD-20..25: app icon, favicons, README lockup), CMVERSE.
+- Product work stays in its repo: CMDMX (VS8-02, BRD-20..25: app icon, favicons, README lockup), CMVERSE. The site
+  wants from CMDMX's session: a screenshot of Easy mode, and a console and 3D view of the same cue side by side.
