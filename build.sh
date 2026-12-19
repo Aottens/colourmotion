@@ -7,3 +7,4 @@ PY=${PY:-python3}
 $PY scripts/gen.py
 $PY scripts/wordmark.py fonts/SchibstedGrotesk.ttf
 $PY scripts/book.py
+$PY scripts/site.py

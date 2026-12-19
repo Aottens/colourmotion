@@ -18,14 +18,16 @@ says what it does: two faders, a lens, now and next. Colourmotion itself is the 
 
 - `masters/`: every mark in colour, ink (`-ink`) and white (`-paper`), a 16 px cut (`-16`), wordmarks, lockups long
   and short, an icon SVG, a 1024 px PNG and an `.icns` per app.
-- `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the book (`book.py`).
+- `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the book (`book.py`), the
+  website (`site.py`).
+- `site/`: the website for colourmotion.nl, made by `site.py`; only `site/img/` (the apps' own pictures) is put there by hand.
 - `fonts/`: Schibsted Grotesk, the brand type.
 - `docs/`: the brief, the research and the critic's input; `STATE.md` and `DECISIONS.md` track the work.
 
 Never edit a master by hand: change the numbers in `scripts/` and rebuild, on macOS:
 
 ```sh
-pip install fonttools
+pip install fonttools brotli
 ./build.sh
 ```
 

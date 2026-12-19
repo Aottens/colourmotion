@@ -152,4 +152,19 @@ file from the numbers in its `scripts/`. These rules amend sections 11 and 12:
 - **Voice:** plain, precise, a little playful; say what happens with the number in it ("Go fades cue 12 in 3
   seconds"), never hype ("Unleash stunning lighting effects!").
 - **Not done yet:** the site's hosting (section 10); a licence for the marks and scripts (the repo reserves all rights until
-  one is chosen; IDEA-21); phase 7, the applications.
+  one is chosen; IDEA-21); the rest of phase 7 (section 14).
+
+## 14. The website: the swatch book (owner, 2026-12-19; phase 7)
+Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the light table; C, the dark cue list (cut).
+`scripts/site.py` makes `site/` (index, cmdmx, cmdmxviz, cmverse, brand); `site/img/` holds the products' own pictures.
+- **Says:** one line ("Three Mac apps for the light and the screens in a room."), then per app what it does with the
+  number in it and where it stands, honestly: CMDMX a preview, CMDMXVIZ inside it, CMVERSE no download yet (its
+  picture is captioned as a sketch). English. Not on the site until true: "open source" (no licence yet), a price;
+  never Titan's name (BRD-25).
+- **Layout:** paper ground; the head shows the row of three cards; a cue list (Cue, App, Does, Status) with every app's
+  state; per app a full-width band in its tint (OKLCH L 0.93) with ink text and the gel number in Fragment Mono. An
+  app's page is one such band and uses its gel only; the maker mark in the nav is the one exception.
+- **Download state:** the version and size come from CMDMX's latest GitHub release at build time; the page says it is
+  not notarised yet and how to open it. Links name their app ("Download CMDMX 0.13").
+- **Fonts:** Schibsted Grotesk is served from `site/fonts/` (woff2 made at build). Fragment Mono still loads from Google
+  Fonts until its file is in `fonts/`; that must change before the site goes live.
