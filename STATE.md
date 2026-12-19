@@ -18,6 +18,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 3. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
+- The owner's own words for the copy (why they build it, the worst moment at a desk, what they would tell a fellow
+  LD): the site read as "too AI" (research: https://claude.ai/artifact/FD5N2vDtrDKzc1ynr32Njn).
 - The voice of the site (copy round 1: https://claude.ai/artifact/H3ACGAhTuCUipcrnTfeRk8). The `copywriter` skill
   (`.claude/skills/copywriter/`) leads this; `docs/voice.md` holds the intake. The site text is rewritten after the pick.
 - The text of "Made where it is used" on the home page, in their own words (sample text now, marked in `site.py`).
