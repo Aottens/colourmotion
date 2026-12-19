@@ -9,11 +9,14 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   carries the domain's mail.
 
 ## Next: phase 7, the applications
-1. The umbrella website for colourmotion.nl: what it says, its pages, built from this repo (`site/`).
+1. The umbrella website for colourmotion.nl, built from this repo (`site/`). Round 1 (content, five pages, layout
+   directions, critic worked in): https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Recommended: B, the swatch book
+   (tint bands per gel, a cue-list status table); A, the light table, is the alternative; C, dark, cut by the critic.
 2. Social and og images, a one-pager, a slide template, the desk badge.
 3. Fragment Mono's font file into `fonts/` before anything ships with it.
 
 ## Waiting on the owner
+- The site's layout direction (round 1, recommendation B) and the "Made where it is used" text in their own words.
 - Where the site is served: the owner's own Hetzner server (as their other site, deployed from GitHub) or GitHub
   Pages. Either way the mail must keep working: move the MX to its own host name first.
 - A licence for the marks and scripts (all rights reserved until then; CMDMX IDEA-21 is the same question).
