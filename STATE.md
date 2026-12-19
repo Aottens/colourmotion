@@ -18,6 +18,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 3. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
+- The voice of the site (copy round 1: https://claude.ai/artifact/H3ACGAhTuCUipcrnTfeRk8). The `copywriter` skill
+  (`.claude/skills/copywriter/`) leads this; `docs/voice.md` holds the intake. The site text is rewritten after the pick.
 - The text of "Made where it is used" on the home page, in their own words (sample text now, marked in `site.py`).
 - Where the site is served: the owner's own Hetzner server (as their other site, deployed from GitHub) or GitHub
   Pages. Either way the mail must keep working: move the MX to its own host name first.
