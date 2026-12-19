@@ -20,6 +20,7 @@ says what it does: two faders, a lens, now and next. Colourmotion itself is the 
   and short, an icon SVG, a 1024 px PNG and an `.icns` per app.
 - `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the book (`book.py`).
 - `fonts/`: Schibsted Grotesk, the brand type.
+- `docs/`: the brief, the research and the critic's input; `STATE.md` and `DECISIONS.md` track the work.
 
 Never edit a master by hand: change the numbers in `scripts/` and rebuild, on macOS:
 
