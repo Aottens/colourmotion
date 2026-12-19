@@ -42,6 +42,8 @@ saying anything that is not true.
   - flat emphasis: every sentence the same length and weight, none that takes a stand;
   - one fact said in three places;
   - phrases a native speaker would not say ("runs apart from").
+  - the same punchline move twice on a page (a statement, then its negation: "The rig doesn't.", "Or don't.");
+    one is a choice, more is a slogan machine.
   Write in verbs and things people do (busk, clone, hand over), let one short sentence per block land, and read the
   page aloud before it goes to the owner. The best raw material is the owner's own words, not the specs: ask for them.
 - **Status is honest and short.** It is a preview, it is on the Mac now, Windows comes later. Say it once, where it
