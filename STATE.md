@@ -7,12 +7,15 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   book draft 1 (`index.html`; view: https://claude.ai/artifact/8QPLwAEm9QCsXasnmwHLeD). No designer's pass (owner).
 - Phase 7 has begun. The website is built as B, the swatch book (owner, 2026-12-19; brief section 14; preview:
   https://claude.ai/artifact/K9BL7VP7vYRQHdd1QjpgNU): five static
-  pages in `site/`, made by `scripts/site.py` through `./build.sh`. Nothing is live.
-- The domain is colourmotion.nl (the owner's). It still serves the old site from the current host, which also
-  carries the domain's mail.
+  pages in `site/`, made by `scripts/site.py` through `./build.sh`. Not live yet.
+- colourmotion.nl shows the holding page (`placeholder/`, built by `site.py`) from 2026-12-20. It is served by the
+  Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
+  folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
+  their own A records; the MX points at `mail`. Server details are not written in this repo.
 
 ## Next
-1. Before the site goes live: the hosting (below) and the owner's word on the moment. Both fonts are served from the
+1. Before the full site goes live: the owner's word on the moment, and a deploy from this repo (a GitHub Action with
+   its own key, limited to the site's folder) instead of rsync by hand. Both fonts are served from the
    site itself now; no page loads a font service.
 2. Social and og images, a one-pager, a slide template, the desk badge.
 3. A dark version of the site, if the owner wants one (the pages are light only now).
@@ -25,11 +28,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - The voice of the site (copy round 1: https://claude.ai/artifact/H3ACGAhTuCUipcrnTfeRk8). The `copywriter` skill
   (`.claude/skills/copywriter/`) leads this; `docs/voice.md` holds the intake. The site text is rewritten after the pick.
 - The text of "Made where it is used" on the home page, in their own words (sample text now, marked in `site.py`).
-- Where the site is served: the owner's own Hetzner server (as their other site, deployed from GitHub) or GitHub
-  Pages. Either way the mail must keep working: move the MX to its own host name first. A holding page waits for
-  this in `placeholder/` (built by `site.py`; view: https://claude.ai/artifact/YMkWSw3dUcMjAFU4QKtV8T): it can go up
-  before the real site, on the owner's word.
-- What the site may say about who makes it and how to reach them: a name, and a mail address (waits on the MX move).
+- What the site may say about who makes it and how to reach them: a name, and a mail address (the old mail still runs on the
+  old host; the owner will solve mail differently later).
   All four readers asked for it, and for a way to follow CMVERSE that is not GitHub.
 - Price and licence of the apps (CMDMX IDEA-21): the site says neither until it is decided.
 - A Dutch version of the site, or English only.

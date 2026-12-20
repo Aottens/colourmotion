@@ -6,6 +6,20 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 
 ---
 
+## 2026-12-20 — colourmotion.nl on the owner's Hetzner server (owner)
+
+**Decision:** The site is served by the Caddy of the owner's existing Hetzner server (the Sovrio stack), from its
+own read-only folder and its own site block in that repo's Caddyfile. The holding page goes there now, copied by
+hand; a deploy from this repo comes with the full site. Only the apex and www move: mail, slider and ftp keep their
+old host through their own A records, and the MX points at `mail`. The owner allowed the mail to go; keeping it cost
+one record. Server details stay out of this public repo.
+**Alternatives:** GitHub Pages; a second small server for Colourmotion alone; moving the mail to its own host name first.
+**Why:** the server is already there and runs Caddy with automatic TLS; a static site costs it nothing. The owner
+will solve mail differently later.
+**Reversal trigger:** the shared Caddy causes trouble for either site; or mail on colourmotion.nl is needed again.
+
+---
+
 ## 2026-12-20 — A holding page for colourmotion.nl, and no install chores on the site (owner)
 
 **Decision:** Until the site is ready, colourmotion.nl shows one holding page (`placeholder/`, built by `site.py`):
