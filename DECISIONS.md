@@ -9,8 +9,8 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 ## 2026-12-20 — A holding page for colourmotion.nl, and no install chores on the site (owner)
 
 **Decision:** Until the site is ready, colourmotion.nl shows one holding page (`placeholder/`, built by `site.py`):
-"Stand by.", something new for lighting and presentation is on its way, follow it on GitHub, CMDMX is out first, with
-the download. The site says nothing about notarisation or how to open the app ("onzinnige info", owner), and does not
+"Stand by.", new software for lighting and presentation is being built in the open, follow the build on GitHub,
+CMDMX ships first, with the download. The site says nothing about notarisation or how to open the app ("onzinnige info", owner), and does not
 label the apps a preview: the version number says enough (owner).
 **Alternatives:** wait with the domain until the full site is done; keep the install help on the CMDMX page.
 **Why:** the owner wants the domain to show something now, and the copy waits on the owner's own words (interview,

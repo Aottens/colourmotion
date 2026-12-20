@@ -200,10 +200,9 @@ GELS = ["L115", "L132", "L128"]
 # folder so it can be served alone.
 PH = os.path.join(ROOT, "placeholder")
 PH_H1 = "Stand by."
-PH_P = ("Something new for lighting and presentation is on its way, built in the open on GitHub. "
-        "First out is CMDMX, a lighting console for the Mac.")
-PH_ROWS = [("cmdmx", "lighting console", f'<a href="{DL}">download</a>'),
-           ("cmdmxviz", "3D visualiser", "inside CMDMX"), ("cmverse", "presentation app", "in development")]
+PH_P = ("New software for lighting and presentation is being built in the open. "
+        "CMDMX, the lighting console for the Mac, is the first to ship.")
+PH_ROWS = [("cmdmx", "lighting console"), ("cmdmxviz", "3D visualiser in CMDMX"), ("cmverse", "presentation app")]
 PH_CSS = FACE + f"""
 :root{{color-scheme:light}}*{{box-sizing:border-box;min-width:0}}
 body{{margin:0;min-height:100svh;display:flex;flex-direction:column;background:{P};color:{INK};font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}}
@@ -229,15 +228,15 @@ def placeholder():
         shutil.copy(os.path.join(OUT, "fonts", fn + ".woff2"), os.path.join(PH, "fonts"))
         shutil.copy(os.path.join(ROOT, "fonts", lic), os.path.join(PH, "fonts", lic))
     shutil.copy(os.path.join(M, "colourmotion-small.svg"), os.path.join(PH, "favicon.svg"))
-    apps = "".join(f'<div style="background:{STEPS[k][0]}"><span><b>{a["n"]}</b><span class="mono">{w} · {s}</span></span></div>'
-                   for (k, w, s), a in zip(PH_ROWS, APPS))
+    apps = "".join(f'<div style="background:{STEPS[k][0]}"><span><b>{a["n"]}</b><span class="mono">{w}</span></span></div>'
+                   for (k, w), a in zip(PH_ROWS, APPS))
     open(os.path.join(PH, "index.html"), "w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colourmotion</title><meta name="description" content="Colourmotion makes the lighting console CMDMX for the Mac, its 3D visualiser CMDMXVIZ, and the presentation app CMVERSE. The full site follows.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>{PH_CSS}</style></head><body>
 <header class="w"><div class="in">{r("lockup-colourmotion.svg").replace("<svg ", '<svg role="img" aria-label="Colourmotion" ', 1)}</div></header>
 <main class="w"><div class="in"><div><h1>{PH_H1}</h1><p>{PH_P}</p>
-<a class="btn f" href="{GH}">Follow on GitHub</a><a class="btn" href="{DL}">Download CMDMX</a><p class="mono" style="margin-top:14px">CMDMX {VS} · macOS 14+</p></div>
+<a class="btn f" href="{GH}">Follow the build on GitHub</a><a class="btn" href="{DL}">Download CMDMX</a><p class="mono" style="margin-top:14px">macOS 14 or later</p></div>
 <div class="mark" role="img" aria-label="The three cards: CMDMX in green, CMDMXVIZ in blue, CMVERSE in pink">{r("colourmotion.svg")}</div></div></main>
 <section class="apps" aria-label="The apps">{apps}</section>
 <footer class="w"><div class="in mono"><span>colourmotion.nl</span></div></footer>
