@@ -201,9 +201,9 @@ GELS = ["L115", "L132", "L128"]
 PH = os.path.join(ROOT, "placeholder")
 PH_H1 = "Stand by."
 PH_P = ("Something new for lighting and presentation is on its way, built in the open on GitHub. "
-        "First out is CMDMX, a lighting console for the Mac, as a preview.")
-PH_ROWS = [("cmdmx", "lighting console", f'<a href="{DL}">preview</a>'),  # no version here: the mono line has it once
-           ("cmdmxviz", "3D visualiser", "preview, inside CMDMX"), ("cmverse", "presentation app", "in development")]
+        "First out is CMDMX, a lighting console for the Mac.")
+PH_ROWS = [("cmdmx", "lighting console", f'<a href="{DL}">download</a>'),
+           ("cmdmxviz", "3D visualiser", "inside CMDMX"), ("cmverse", "presentation app", "in development")]
 PH_CSS = FACE + f"""
 :root{{color-scheme:light}}*{{box-sizing:border-box;min-width:0}}
 body{{margin:0;min-height:100svh;display:flex;flex-direction:column;background:{P};color:{INK};font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}}
@@ -237,7 +237,7 @@ def placeholder():
 <style>{PH_CSS}</style></head><body>
 <header class="w"><div class="in">{r("lockup-colourmotion.svg").replace("<svg ", '<svg role="img" aria-label="Colourmotion" ', 1)}</div></header>
 <main class="w"><div class="in"><div><h1>{PH_H1}</h1><p>{PH_P}</p>
-<a class="btn f" href="{GH}">Follow on GitHub</a><a class="btn" href="{DL}">Download the preview</a><p class="mono" style="margin-top:14px">Preview {VS} · macOS 14+</p></div>
+<a class="btn f" href="{GH}">Follow on GitHub</a><a class="btn" href="{DL}">Download CMDMX</a><p class="mono" style="margin-top:14px">CMDMX {VS} · macOS 14+</p></div>
 <div class="mark" role="img" aria-label="The three cards: CMDMX in green, CMDMXVIZ in blue, CMVERSE in pink">{r("colourmotion.svg")}</div></div></main>
 <section class="apps" aria-label="The apps">{apps}</section>
 <footer class="w"><div class="in mono"><span>colourmotion.nl</span></div></footer>

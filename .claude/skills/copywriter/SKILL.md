@@ -48,8 +48,9 @@ saying anything that is not true.
   page aloud before it goes to the owner. The best raw material is the owner's own words, not the specs: ask for them.
 - **No install chores.** Notarisation, Gatekeeper and how to open the app are not site copy (owner, 2026-12-20:
   "onzinnige info"). They belong in the release notes or the manual.
-- **Status is honest and short.** It is a preview, it is on the Mac now, Windows comes later. Say it once, where it
-  matters, without apology.
+- **No status labels.** Do not call the apps a preview or announce how ready they are (owner, 2026-12-20: "waarom meld
+  je dat zo expliciet?"). The version number says enough. Say what is not there yet only where a reader needs it to
+  act: an app with nothing to download yet. On the Mac now, Windows later, said once.
 
 ## Working with the owner
 Talk to the owner in Dutch; the copy itself is English unless the owner decides otherwise.
