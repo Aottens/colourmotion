@@ -32,7 +32,7 @@ saying anything that is not true.
   an adjective. A number goes in only when it sets the product apart: a standard value that every
   console has (40 Hz DMX refresh, 512 channels a universe) tells a professional nothing and reads as padding. Test-bench detail
   (how many lamps a test rig had) is proof for whoever asks, on the app page or in the repo, not copy for the home page.
-- **Craft rules.** British spelling (colour, notarised). No rule-of-three lists (BAN-12). Do the swap test: if a
+- **Craft rules.** British spelling (colour, licence). No rule-of-three lists (BAN-12). Do the swap test: if a
   sentence still holds with a competitor's name in it, rewrite it (BAN-11). No em dashes. Never Titan's name (BRD-25).
 - **Not AI.** The owner found the first site "too AI" (2026-12-19). These patterns made it so; none may return:
   - the colon explainer, a claim then ": its explanation", sentence after sentence;
@@ -46,6 +46,8 @@ saying anything that is not true.
     one is a choice, more is a slogan machine.
   Write in verbs and things people do (busk, clone, hand over), let one short sentence per block land, and read the
   page aloud before it goes to the owner. The best raw material is the owner's own words, not the specs: ask for them.
+- **No install chores.** Notarisation, Gatekeeper and how to open the app are not site copy (owner, 2026-12-20:
+  "onzinnige info"). They belong in the release notes or the manual.
 - **Status is honest and short.** It is a preview, it is on the Mac now, Windows comes later. Say it once, where it
   matters, without apology.
 

@@ -169,8 +169,8 @@ Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the l
 - **Layout:** paper ground; the head shows the row of three cards; a cue list (Cue, App, Does, Status) with every app's
   state; per app a full-width band in its tint (OKLCH L 0.93) with ink text; the gel number is a small Fragment Mono label on the app pages only. An
   app's page is one such band and uses its gel only; the maker mark in the nav is the one exception.
-- **Download state:** the version and size come from CMDMX's latest GitHub release at build time; the app page says it is
-  not notarised yet and how to open it. Links name their app ("Download CMDMX 0.13").
+- **Download state:** the version and size come from CMDMX's latest GitHub release at build time; install help (notarisation,
+  how to open it) is not on the site (owner, 2026-12-20). Links name their app ("Download CMDMX 0.13").
 - **Fonts:** both faces are served from `site/fonts/` as woff2, made at build from `fonts/`; no page of the site loads a
   font service, the brand book's copy (`brand.html`) included. Fragment Mono Regular came from the Google Fonts
   repository (`ofl/fragmentmono`, version 1.011, SIL OFL) on 2026-12-19.

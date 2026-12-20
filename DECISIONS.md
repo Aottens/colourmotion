@@ -6,6 +6,18 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 
 ---
 
+## 2026-12-20 — A holding page for colourmotion.nl, and no install chores on the site (owner)
+
+**Decision:** Until the site is ready, colourmotion.nl shows one holding page (`placeholder/`, built by `site.py`):
+"Stand by.", something new for lighting and presentation is on its way, follow it on GitHub, CMDMX is out first as
+a preview. The site says nothing about notarisation or how to open the app ("onzinnige info", owner).
+**Alternatives:** wait with the domain until the full site is done; keep the install help on the CMDMX page.
+**Why:** the owner wants the domain to show something now, and the copy waits on the owner's own words (interview,
+2026-12-22). Install help is for the release notes and the manual, not for a reader who is deciding.
+**Reversal trigger:** the full site goes up; or support questions show people cannot open the app.
+
+---
+
 ## 2026-12-19 — Any stage, Mac first and Windows later (owner)
 
 **Decision:** Colourmotion names no market. It is for anyone who runs light, on any stage, and aims in time at large

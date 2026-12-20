@@ -55,9 +55,7 @@ APPS = [
                 ("Nothing else", "No account and no internet connection for the console itself."),
                 ("Asking an assistant (optional)", "Claude Desktop or Claude Code on the same Mac, and so a Claude account. It sends the same commands "
                  "the console does, and Undo takes back what you do not want.")],
-         get=("A preview, built in the open. It has run a real rig of 56 lamps, and a full show on it is next: until then, keep the desk you have at hand. "
-              "The first time you open it, macOS asks whether you trust it, because it is not notarised yet: right-click the app and choose Open, "
-              "or on macOS 15 and later use Open Anyway in Privacy &amp; Security.")),
+         get=("A preview, built in the open. It has run a real rig of 56 lamps, and a full show on it is next: until then, keep the desk you have at hand.")),
     dict(k="cmdmxviz", n="CMDMXVIZ", w="the rig in 3D", s="Preview, inside CMDMX",
          p="See the light on a 3D model of the stage before anyone is in the building.",
          t="Every lamp lit by the DMX it gets from CMDMX. Bring the plot in as MVR; haze, gobos and trusses come with it.",
@@ -198,6 +196,53 @@ def app(a, gel):
 
 GELS = ["L115", "L132", "L128"]
 
+# The holding page for colourmotion.nl until the site is ready (owner, 2026-12-20): one page, few words, its own
+# folder so it can be served alone.
+PH = os.path.join(ROOT, "placeholder")
+PH_H1 = "Stand by."
+PH_P = ("Something new for lighting and presentation is on its way, built in the open on GitHub. "
+        "First out is CMDMX, a lighting console for the Mac, as a preview.")
+PH_ROWS = [("cmdmx", "lighting console", f'<a href="{DL}">preview</a>'),  # no version here: the mono line has it once
+           ("cmdmxviz", "3D visualiser", "preview, inside CMDMX"), ("cmverse", "presentation app", "in development")]
+PH_CSS = FACE + f"""
+:root{{color-scheme:light}}*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;min-height:100svh;display:flex;flex-direction:column;background:{P};color:{INK};font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}}
+a{{color:inherit}}a:focus-visible{{outline:3px solid {INK};outline-offset:3px;border-radius:2px}}
+.w{{padding-inline:max(5vw,16px)}}.in{{max-width:1200px;margin:0 auto}}
+header .in{{padding-block:24px}}header svg{{height:32px;width:auto;display:block}}
+main{{flex:1;display:flex;align-items:center}}main .in{{width:100%;display:grid;grid-template-columns:6fr 6fr;gap:48px;align-items:center;padding-block:40px 64px}}
+h1{{font-weight:800;font-size:clamp(56px,10vw,128px);line-height:.95;letter-spacing:-.02em;margin:0 0 24px}}
+p{{margin:0 0 14px;max-width:46ch;font-size:20px}}.mono{{font:15px "Fragment Mono",monospace;color:#55585b}}
+.btn{{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid {INK};font-weight:600;font-size:15px;margin:10px 10px 0 0;text-decoration:none}}
+.btn.f{{background:{INK};color:{P}}}.btn:hover{{background:{INK};color:{P}}}
+.mark svg{{display:block;width:100%;height:auto}}
+.apps{{display:grid;grid-template-columns:repeat(3,1fr)}}.apps>div{{display:flex;align-items:center;gap:14px;padding:22px max(2.5vw,16px)}}
+.apps b{{font-size:20px;letter-spacing:.02em;display:block}}.apps .mono{{color:{INK}}}
+footer .in{{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:20px}}footer a{{text-decoration:none}}footer a:hover{{text-decoration:underline}}
+@media(max-width:760px){{main .in{{grid-template-columns:1fr;gap:32px;padding-top:8px}}.mark{{order:-1;max-width:320px}}.apps{{grid-template-columns:1fr}}}}
+"""
+
+
+def placeholder():
+    os.makedirs(os.path.join(PH, "fonts"), exist_ok=True)
+    for fn, _, _, lic in FONTS:
+        shutil.copy(os.path.join(OUT, "fonts", fn + ".woff2"), os.path.join(PH, "fonts"))
+        shutil.copy(os.path.join(ROOT, "fonts", lic), os.path.join(PH, "fonts", lic))
+    shutil.copy(os.path.join(M, "colourmotion-small.svg"), os.path.join(PH, "favicon.svg"))
+    apps = "".join(f'<div style="background:{STEPS[k][0]}"><span><b>{a["n"]}</b><span class="mono">{w} · {s}</span></span></div>'
+                   for (k, w, s), a in zip(PH_ROWS, APPS))
+    open(os.path.join(PH, "index.html"), "w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colourmotion</title><meta name="description" content="Colourmotion makes the lighting console CMDMX for the Mac, its 3D visualiser CMDMXVIZ, and the presentation app CMVERSE. The full site follows.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>{PH_CSS}</style></head><body>
+<header class="w"><div class="in">{r("lockup-colourmotion.svg").replace("<svg ", '<svg role="img" aria-label="Colourmotion" ', 1)}</div></header>
+<main class="w"><div class="in"><div><h1>{PH_H1}</h1><p>{PH_P}</p>
+<a class="btn f" href="{GH}">Follow on GitHub</a><a class="btn" href="{DL}">Download the preview</a><p class="mono" style="margin-top:14px">Preview {VS} · macOS 14+</p></div>
+<div class="mark" role="img" aria-label="The three cards: CMDMX in green, CMDMXVIZ in blue, CMVERSE in pink">{r("colourmotion.svg")}</div></div></main>
+<section class="apps" aria-label="The apps">{apps}</section>
+<footer class="w"><div class="in mono"><span>colourmotion.nl</span></div></footer>
+</body></html>""")
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(OUT, "fonts"), exist_ok=True)
     for fn, _, _, lic in FONTS:  # served from the site itself: no page loads a font service
@@ -219,4 +264,7 @@ if __name__ == "__main__":
             assert os.path.exists(os.path.join(OUT, l)), f"{p}: {l}"
     assert len(pages) == 5, pages
     assert not [p for p in pages if "googleapis" in open(os.path.join(OUT, p)).read()], "a page loads a font service"
-    print("ok site/", sorted(pages), "CMDMX", VER or "release unknown")
+    placeholder()
+    for l in re.findall(r'(?:href|src)="([^":#]+)"', open(os.path.join(PH, "index.html")).read()):
+        assert os.path.exists(os.path.join(PH, l)), f"placeholder: {l}"
+    print("ok site/", sorted(pages), "and placeholder/, CMDMX", VER or "release unknown")
