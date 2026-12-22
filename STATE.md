@@ -12,8 +12,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
   folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
   their own A records; the MX points at `mail`. Server details are not written in this repo.
-- CMVERSE's GitHub social preview is made: `masters/cmverse-social-preview.png` (1280 × 640), by `scripts/social.py`
-  in the layout of CMDMX's own (lockup at 60 % of the width, on paper). Not uploaded yet.
+- CMVERSE's GitHub social preview is live (owner, 2026-12-22): `masters/cmverse-social-preview.png` (1280 × 640), by `scripts/social.py`
+  in the layout of CMDMX's own (lockup at 60 % of the width, on paper).
 
 ## Next
 1. Before the full site goes live: the owner's word on the moment, and a deploy from this repo (a GitHub Action with
@@ -23,7 +23,6 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 3. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
-- Upload `masters/cmverse-social-preview.png` in `Aottens/CMVERSE`: Settings › General › Social preview › Edit.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
   `docs/interview.md` (copy page: https://claude.ai/artifact/QoxMXXicGaE5E7cVzKLQj6). The owner brings back the
   "oogst"; the copywriter turns it into English. Why: the site read as "too AI"
