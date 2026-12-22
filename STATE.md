@@ -12,15 +12,18 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
   folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
   their own A records; the MX points at `mail`. Server details are not written in this repo.
+- CMVERSE's GitHub social preview is made: `masters/cmverse-social-preview.png` (1280 × 640), by `scripts/social.py`
+  in the layout of CMDMX's own (lockup at 60 % of the width, on paper). Not uploaded yet.
 
 ## Next
 1. Before the full site goes live: the owner's word on the moment, and a deploy from this repo (a GitHub Action with
    its own key, limited to the site's folder) instead of rsync by hand. Both fonts are served from the
    site itself now; no page loads a font service.
-2. Social and og images, a one-pager, a slide template, the desk badge.
+2. The other social and og images (CMVERSE's og image waits for its website), a one-pager, a slide template, the desk badge.
 3. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
+- Upload `masters/cmverse-social-preview.png` in `Aottens/CMVERSE`: Settings › General › Social preview › Edit.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
   `docs/interview.md` (copy page: https://claude.ai/artifact/QoxMXXicGaE5E7cVzKLQj6). The owner brings back the
   "oogst"; the copywriter turns it into English. Why: the site read as "too AI"
@@ -40,5 +43,7 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - `build.sh` needs a Python with fontTools and brotli (`pip install fonttools brotli`); `gh` gives the site CMDMX's
   latest version and size, and without it the site leaves them out.
 - The layered macOS `.icon` needs Icon Composer (Xcode), which is not installed; the `.icns` is built with `iconutil`.
+- For a CMVERSE session: the last list of `specs/modules/brand.md` there still says a social preview comes with a
+  website; that line needs an update (favicons and an og image do still wait).
 - Product work stays in its repo: CMDMX (VS8-02, BRD-20..25: app icon, favicons, README lockup), CMVERSE. The site
   wants from CMDMX's session: a screenshot of Easy mode, and a console and 3D view of the same cue side by side.

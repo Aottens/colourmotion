@@ -6,5 +6,6 @@ cd "$(dirname "$0")"
 PY=${PY:-python3}
 $PY scripts/gen.py
 $PY scripts/wordmark.py fonts/SchibstedGrotesk.ttf
+$PY scripts/social.py
 $PY scripts/book.py
 $PY scripts/site.py

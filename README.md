@@ -17,9 +17,9 @@ says what it does: two faders, a lens, now and next. Colourmotion itself is the 
 ## Files
 
 - `masters/`: every mark in colour, ink (`-ink`) and white (`-paper`), a 16 px cut (`-16`), wordmarks, lockups long
-  and short, an icon SVG, a 1024 px PNG and an `.icns` per app.
-- `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the book (`book.py`), the
-  website (`site.py`).
+  and short, an icon SVG, a 1024 px PNG and an `.icns` per app; `cmverse-social-preview.png` is CMVERSE's GitHub social preview.
+- `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), CMVERSE's social
+  preview (`social.py`), the book (`book.py`), the website (`site.py`).
 - `site/`: the website for colourmotion.nl, made by `site.py`; only `site/img/` (the apps' own pictures) is put there by hand.
 - `fonts/`: Schibsted Grotesk and Fragment Mono, the brand type, each with its licence.
 - `docs/`: the brief, the research and the critic's input; `STATE.md` and `DECISIONS.md` track the work.
