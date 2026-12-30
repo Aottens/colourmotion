@@ -6,6 +6,21 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 
 ---
 
+## 2026-12-30 — CMGRIP: the motion system joins the family with one card (owner)
+
+**Decision:** The motorised camera head, its desk panel and the coming slider are one member of the family, CMGRIP, with
+one card: a quarter disc in L101 (#aa7403). The devices are CMGRIP Head, CMGRIP Panel and CMGRIP Slider, without marks of their
+own. The maker mark grows from three cards to four. "One app, one gel" becomes "one product, one gel".
+**Alternatives:** B, CMPTZ, one card with a small and a large frame; C, CMHEAD, CMPANEL and CMRAIL, a card each in one gel.
+Page: https://claude.ai/artifact/PGKb2pjxDyanmML1DWtNyp. Names dropped before it: CMMOTION and CMMOVE (next to cmotion, a lens and
+camera control brand), CMTRACK (promises tracking), CMRIG (CM is Columbus McKinnon's hoist brand in rigging), CMCAM, CMAXIS.
+**Why:** grip is the trade that carries and moves the camera, so the name holds for all three devices, while a slider
+does not pan, tilt or zoom. Six cards made the maker mark wider than its name and pushed the one shipping product aside.
+**Checked:** web, GitHub and domain searches on 2026-12-30 found no product called CMGRIP; no trademark search was done.
+**Reversal trigger:** a trademark conflict; or people read "grip" as a handle or a battery grip in spite of the line under it.
+
+---
+
 ## 2026-12-20 — colourmotion.nl on the owner's Hetzner server (owner)
 
 **Decision:** The site is served by the Caddy of the owner's existing Hetzner server (the Sovrio stack), from its

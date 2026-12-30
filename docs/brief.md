@@ -1,7 +1,7 @@
 # The brand: brief (IDEA-88, phase 2)
 
 Status: **draft, 2026-12-18; the gel book chosen 2026-12-18, the card and its cuts 2026-12-19, brand book draft 1
-the same day (sections 11 to 13).** A brief, not a spec: no criteria. It is what every later phase (territories, marks,
+the same day (sections 11 to 13); CMGRIP joined 2026-12-30 (section 15).** A brief, not a spec: no criteria. It is what every later phase (territories, marks,
 system, applications) is checked against. Research: `docs/research/brand-ecosystem.md`. Moved here from CMDMX
 (`specs/brand-brief.md`) on 2026-12-19; the decisions up to then are in CMDMX's `DECISIONS.md`, later ones in this
 repo's `DECISIONS.md`.
@@ -9,7 +9,7 @@ repo's `DECISIONS.md`.
 ## 1. In one paragraph
 Colourmotion makes three apps for people who run light and pictures at live events, on the Mac now and on Windows later: **CMDMX**, a lighting console;
 **CMDMXVIZ**, a 3D view of the rig; **CMVERSE**, a presentation program. Each runs alone and does its whole job; together
-they know each other. They are open, built to keep running when something fails, and made for the Mac first. The brand
+they know each other. A fourth member is hardware: **CMGRIP**, a camera motion system (section 15). They are open, built to keep running when something fails, and made for the Mac first. The brand
 has to say that in one look: tools you can trust on any stage, from a small room to a big show, made with care by someone
 who uses them. The aim is to stand among the big makers of the field, not in a niche of it (owner, 2026-12-19).
 
@@ -43,7 +43,7 @@ The same three words as the desk (`subprojects/hardware`), so the hardware and t
 | **Speels** (playful) | One unexpected move per mark; light that moves when it may; a colour that is a real gel. | Cartoon, mascot, rainbow, jokes. |
 
 ## 5. Architecture (decided 2026-12-18)
-- **Endorsed family.** CMDMX, CMDMXVIZ and CMVERSE each have a mark of their own, built on one grid, one typeface family and
+- **Endorsed family.** CMDMX, CMDMXVIZ, CMVERSE and, from 2026-12-30, CMGRIP each have a mark of their own, built on one grid, one typeface family and
   one colour system. "… by Colourmotion" is the endorsement; Colourmotion has a maker mark of its own.
 - The names are written in capitals (BRD-01, BRD-26). The shared **CM** prefix is the family's spine; the marks may use it.
 - Each mark must work alone (an app icon in the Dock, 16 px in a menu) and next to the others (the website, a slide).
@@ -66,7 +66,7 @@ clichés; anything near Avolites or Titan, BRD-25).
 
 ## 8. How a proposal is judged
 1. Readable at 16 px and still itself at 1024 px; works in one colour, on dark and on light.
-2. Each of the three marks is recognisably its own app, and recognisably one family with the others.
+2. Each of the marks is recognisably its own product, and recognisably one family with the others.
 3. Its construction can be told in two sentences on a grid.
 4. It passes the critic (ban list and field scan only) and stands apart on the positioning map.
 5. A volunteer would not be put off by it; a pro LD would not take it for a toy.
@@ -137,13 +137,13 @@ file from the numbers in its `scripts/`. These rules amend sections 11 and 12:
 - **Sizes:** the mark's edges sit on even units, so they land on whole pixels at every multiple of 16 px. The rivet's
   top and bottom sit on odd units: sharp at multiples of 32 px, half a pixel soft at 48 px, which is accepted. It
   shows from 32 px; at 24 px it is 1.5 px across, too small to read as a hole. Below 48 px the maker mark is
-  the one blank card (M1), from 48 px the row of three, 2 units apart. Clear space: 4 units round the card or lockup.
+  the one blank card (M1), from 48 px the row of cards (four since section 15), 2 units apart. Clear space: 4 units round the card or lockup.
 - **Wordmarks:** Schibsted Grotesk as paths, kerned from the font, tracking +0.02 em; names in 800 caps, "by
   Colourmotion" and "Colourmotion" in 600 mixed case. The lockup puts the name (cap 9) and byline (cap 4.5) beside the
   card, 6 units away, the text block centred on it; below 48 px high the short lockup drops the byline.
 - **Colour:** each gel in three steps at OKLCH L 0.93 (tint), 0.6 (gel) and 0.35 (deep), on paper #f1f0ea, ink
   #0e0e10 and the dark ground #24282b. A gel is a fill, not body text; tint on ink and deep on paper carry text
-  (at least 9.5 : 1). In a product view at most two gels; one app, one gel, named by gel number, never by LEE's colour
+  (at least 9.5 : 1). In a product view at most two gels; one product, one gel (a system of devices shares one), named by gel number, never by LEE's colour
   name. On a photo a mark stands on a paper, ink or dark plate. Warnings use the system colours: the brand has no red.
 - **Type:** Schibsted Grotesk 800/600/400 for words, Fragment Mono for numbers, sizes 13 · 15 · 17 · 20 · 26 · 40 ·
   64. The apps keep the system font (SF) as a chosen exception; the brand type is for the website, print and the
@@ -158,7 +158,7 @@ file from the numbers in its `scripts/`. These rules amend sections 11 and 12:
 
 ## 14. The website: the swatch book (owner, 2026-12-19; phase 7)
 Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the light table; C, the dark cue list (cut).
-`scripts/site.py` makes `site/` (index, cmdmx, cmdmxviz, cmverse, brand); `site/img/` holds the products' own pictures.
+`scripts/site.py` makes `site/` (index, cmdmx, cmdmxviz, cmverse, cmgrip, brand); `site/img/` holds the products' own pictures.
 - **Says:** one line ("A lighting console, with the stage in 3D."), who it is for (anyone who runs light, on any
   stage; Mac now, Windows later), and that it is a preview. No market is named. The home page is in plain words:
   no protocol names, no DMX frames, no gel numbers; Easy mode has its own block after the bands. The technical
@@ -166,7 +166,7 @@ Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the l
   preview, CMDMXVIZ inside it, CMVERSE coming, in the future tense (its picture is captioned as a sketch). Each picture
   opens at full size. English. Not on the site until true: "open source" (no licence yet), a price;
   never Titan's name (BRD-25).
-- **Layout:** paper ground; the head shows the row of three cards; a cue list (Cue, App, Does, Status) with every app's
+- **Layout:** paper ground; the head shows the row of cards; a cue list (Cue, App, Does, Status) with every app's
   state; per app a full-width band in its tint (OKLCH L 0.93) with ink text; the gel number is a small Fragment Mono label on the app pages only. An
   app's page is one such band and uses its gel only; the maker mark in the nav is the one exception.
 - **Download state:** the version and size come from CMDMX's latest GitHub release at build time; install help (notarisation,
@@ -174,3 +174,21 @@ Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the l
 - **Fonts:** both faces are served from `site/fonts/` as woff2, made at build from `fonts/`; no page of the site loads a
   font service, the brand book's copy (`brand.html`) included. Fragment Mono Regular came from the Google Fonts
   repository (`ofl/fragmentmono`, version 1.011, SIL OFL) on 2026-12-19.
+
+## 15. CMGRIP, the camera motion system (owner, 2026-12-30)
+Options: https://claude.ai/artifact/PGKb2pjxDyanmML1DWtNyp. Source: `Aottens/PTZ-DriverBoard`. These rules amend sections 1, 5,
+12, 13 and 14 where those say three apps, three cards or three gels.
+- **What it is:** a motorised pan and tilt head for the user's own camera, a desk panel that drives it, and later a
+  slider. Named after the grip, the trade that carries and moves the camera.
+- **One system, one card.** The devices are CMGRIP Head, CMGRIP Panel and CMGRIP Slider: plain descriptors, without a
+  card, gel or lockup of their own. In text it is "the camera motion system"; "panel", not "desk", which is CMDMX's word.
+- **Cut:** a quarter disc, radius 12, centre (10, 22), the arc up and to the right: the angle the camera turns through.
+  At 16 px a wedge of 6 × 6 pixels.
+- **Gel:** L101, tint #ffe3bd, gel #aa7403, deep #503401. On paper 3.5 : 1, ink 4.8 : 1, dark 3.7 : 1. The method, checked against
+  the three older gels: hue from the LEE xy in linear sRGB with negatives clipped, OKLCH L as in section 13, chroma to the
+  edge of sRGB, at most 0.06 (tint), 0.16 (gel) and 0.12 (deep). LEE's bright yellow becomes ochre at that lightness.
+- **Maker mark:** the row is four cards now. It does not grow for a device; the next product line is a new question.
+- **Dropped by the critic:** neutral density grey (L211; reads as switched off), the quarter disc over a rail (a Z), a
+  stepped hole (a lightning bolt), a gel per device (a rainbow, BAN-20).
+- **On the site:** its own page, in the family's bands and cue list. It says that it is being built and that the slider
+  comes later; no date and no price. Pictures are renders of the 3D designs, and their captions say so.

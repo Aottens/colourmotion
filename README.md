@@ -1,26 +1,27 @@
 # Colourmotion
 
-The brand of the Colourmotion apps: **CMDMX** (a lighting console), **CMDMXVIZ** (its 3D visualiser) and
-**CMVERSE** (slides and song lyrics). One family, endorsed: "CMDMX by Colourmotion".
+The brand of Colourmotion: the apps **CMDMX** (a lighting console), **CMDMXVIZ** (its 3D visualiser) and
+**CMVERSE** (slides and song lyrics), and **CMGRIP**, a camera motion system (head, panel, later a slider). One family, endorsed: "CMDMX by Colourmotion".
 
-The idea is the gel book: a swatch card held up to the light. Each app is one card in one LEE gel, with a cut that
-says what it does: two faders, a lens, now and next. Colourmotion itself is the row of cards.
+The idea is the gel book: a swatch card held up to the light. Each product is one card in one LEE gel, with a cut
+that says what it does: two faders, a lens, now and next, the angle a camera turns through. Colourmotion itself is the row of cards.
 
-| App | Gel | Colour |
+| Product | Gel | Colour |
 | --- | --- | --- |
 | CMDMX | L115 | `#039773` |
 | CMDMXVIZ | L132 | `#0287d1` |
 | CMVERSE | L128 | `#cd4f68` |
+| CMGRIP | L101 | `#aa7403` |
 
 **The brand book** is [`index.html`](index.html): marks, lockups, colour, type, icons, motion, voice and what not to do.
 
 ## Files
 
 - `masters/`: every mark in colour, ink (`-ink`) and white (`-paper`), a 16 px cut (`-16`), wordmarks, lockups long
-  and short, an icon SVG, a 1024 px PNG and an `.icns` per app; `cmverse-social-preview.png` is CMVERSE's GitHub social preview.
+  and short, an icon SVG, a 1024 px PNG and an `.icns` per product; `cmverse-social-preview.png` is CMVERSE's GitHub social preview.
 - `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), CMVERSE's social
   preview (`social.py`), the book (`book.py`), the website (`site.py`).
-- `site/`: the website for colourmotion.nl, made by `site.py`; only `site/img/` (the apps' own pictures) is put there by hand.
+- `site/`: the website for colourmotion.nl, made by `site.py`; only `site/img/` (the products' own pictures) is put there by hand.
 - `fonts/`: Schibsted Grotesk and Fragment Mono, the brand type, each with its licence.
 - `docs/`: the brief, the research and the critic's input; `STATE.md` and `DECISIONS.md` track the work.
 
@@ -35,4 +36,4 @@ pip install fonttools brotli
 
 Schibsted Grotesk and Fragment Mono are under the SIL Open Font License 1.1 (`fonts/OFL.txt`, `fonts/FragmentMono-OFL.txt`). The marks, names and scripts have no
 licence yet: until one is chosen, all rights are reserved. Please do not use the marks for anything that is not one
-of these apps.
+of these products.

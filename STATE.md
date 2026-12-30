@@ -4,11 +4,14 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 
 ## Now
 - Phases 0 to 6 are done: the gel book (direction), the card (mark), its cuts, the wordmarks and lockups, and brand
-  book draft 1 (`index.html`; view: https://claude.ai/artifact/8QPLwAEm9QCsXasnmwHLeD). No designer's pass (owner).
+  book draft 2 (`index.html`; draft 1 to view: https://claude.ai/artifact/8QPLwAEm9QCsXasnmwHLeD). No designer's pass (owner).
+- CMGRIP, the camera motion system, is the fourth member (owner, 2026-12-30; brief section 15): one card for its head,
+  panel and coming slider. The marks, book, site and holding page in this repo carry it.
 - Phase 7 has begun. The website is built as B, the swatch book (owner, 2026-12-19; brief section 14; preview:
-  https://claude.ai/artifact/K9BL7VP7vYRQHdd1QjpgNU): five static
+  https://claude.ai/artifact/K9BL7VP7vYRQHdd1QjpgNU): six static
   pages in `site/`, made by `scripts/site.py` through `./build.sh`. Not live yet.
-- colourmotion.nl shows the holding page (`placeholder/`, built by `site.py`) from 2026-12-20. It is served by the
+- colourmotion.nl shows the holding page (`placeholder/`, built by `site.py`) from 2026-12-20: the version with three
+  cards. The one with CMGRIP is built and not live. It is served by the
   Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
   folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
   their own A records; the MX points at `mail`. Server details are not written in this repo.
@@ -20,9 +23,13 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
    its own key, limited to the site's folder) instead of rsync by hand. Both fonts are served from the
    site itself now; no page loads a font service.
 2. The other social and og images (CMVERSE's og image waits for its website), a one-pager, a slide template, the desk badge.
-3. A dark version of the site, if the owner wants one (the pages are light only now).
+3. CMGRIP: how the card sits on the head and the panel (one colour, print or engraving), and a social preview.
+4. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
+- A yes to put the new holding page, with CMGRIP, on colourmotion.nl.
+- The new name of the repository `Aottens/PTZ-DriverBoard`: CMGRIP is proposed. The site links to the old name; GitHub
+  forwards it after a rename.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
   `docs/interview.md` (copy page: https://claude.ai/artifact/QoxMXXicGaE5E7cVzKLQj6). The owner brings back the
   "oogst"; the copywriter turns it into English. Why: the site read as "too AI"
@@ -44,5 +51,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - The layered macOS `.icon` needs Icon Composer (Xcode), which is not installed; the `.icns` is built with `iconutil`.
 - For a CMVERSE session: the last list of `specs/modules/brand.md` there still says a social preview comes with a
   website; that line needs an update (favicons and an og image do still wait).
+- For a PTZ-DriverBoard session: its README, `STATE.md` and GitHub description still say "motion system" in plain words,
+  because they waited for the name. They can now say CMGRIP and use the lockup from `masters/`. `site/img/cmgrip.jpg` and
+  `cmgrip-panel.jpg` come from its `docs/images/head.png` and `controller.png` (2026-12-30); copy them again when those change.
 - Product work stays in its repo: CMDMX (VS8-02, BRD-20..25: app icon, favicons, README lockup), CMVERSE. The site
   wants from CMDMX's session: a screenshot of Easy mode, and a console and 3D view of the same cue side by side.
