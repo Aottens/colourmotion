@@ -4,7 +4,7 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 
 ## Now
 - Phases 0 to 6 are done: the gel book (direction), the card (mark), its cuts, the wordmarks and lockups, and brand
-  book draft 2 (`index.html`; draft 1 to view: https://claude.ai/artifact/8QPLwAEm9QCsXasnmwHLeD). No designer's pass (owner).
+  book draft 2 (`index.html`; view: https://claude.ai/artifact/8QPLwAEm9QCsXasnmwHLeD). No designer's pass (owner).
 - CMGRIP, the camera motion system, is the fourth member (owner, 2026-12-30; brief section 15): one card for its head,
   panel and coming slider. The marks, book, site and holding page in this repo carry it.
 - Phase 7 has begun. The website is built as B, the swatch book (owner, 2026-12-19; brief section 14; preview:
@@ -27,7 +27,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 4. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
-- A yes to put the new holding page, with CMGRIP, on colourmotion.nl.
+- A yes to put the new holding page, with CMGRIP, on colourmotion.nl
+  (view: https://claude.ai/artifact/PMgZdw3Uqaoyuhb2H1EmGS).
 - The new name of the repository `Aottens/PTZ-DriverBoard`: CMGRIP is proposed. The site links to the old name; GitHub
   forwards it after a rename.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
@@ -43,7 +44,7 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - Price and licence of the apps (CMDMX IDEA-21): the site says neither until it is decided.
 - A Dutch version of the site, or English only.
 - A licence for the marks and scripts (all rights reserved until then; CMDMX IDEA-21 is the same question).
-- Comments on brand book draft 1 and on the site.
+- Comments on brand book draft 2 and on the site.
 
 ## Good to know
 - `build.sh` needs a Python with fontTools and brotli (`pip install fonttools brotli`); `gh` gives the site CMDMX's
