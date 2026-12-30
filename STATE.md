@@ -15,6 +15,7 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
   folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
   their own A records; the MX points at `mail`. Server details are not written in this repo.
+- CMGRIP's GitHub social preview is live (owner, 2026-12-30): `masters/cmgrip-social-preview.png`.
 - CMVERSE's GitHub social preview is live (owner, 2026-12-22): `masters/cmverse-social-preview.png` (1280 × 640), by `scripts/social.py`
   in the layout of CMDMX's own (lockup at 60 % of the width, on paper).
 
@@ -27,10 +28,6 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 4. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
-- The upload of CMGRIP's social preview (`masters/cmgrip-social-preview.png`, by `scripts/social.py`) in the settings of
-  `Aottens/PTZ-DriverBoard`; GitHub has no API for it.
-- The new name of the repository `Aottens/PTZ-DriverBoard`: CMGRIP is proposed. The site links to the old name; GitHub
-  forwards it after a rename.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
   `docs/interview.md` (copy page: https://claude.ai/artifact/QoxMXXicGaE5E7cVzKLQj6). The owner brings back the
   "oogst"; the copywriter turns it into English. Why: the site read as "too AI"
@@ -52,9 +49,7 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - The layered macOS `.icon` needs Icon Composer (Xcode), which is not installed; the `.icns` is built with `iconutil`.
 - For a CMVERSE session: the last list of `specs/modules/brand.md` there still says a social preview comes with a
   website; that line needs an update (favicons and an og image do still wait).
-- For a PTZ-DriverBoard session: its README, `STATE.md` and GitHub description still say "motion system" in plain words,
-  because they waited for the name. They can now say CMGRIP and use the lockup from `masters/`, as CMDMX and CMVERSE do
-  (light and dark at the top of the README, "CMGRIP by Colourmotion: ..." as the description, colourmotion.nl as the website). `site/img/cmgrip.jpg` and
+- CMGRIP's repo is `Aottens/CMGRIP` (`PTZ-DriverBoard` until 2026-12-30; the old address forwards). `site/img/cmgrip.jpg` and
   `cmgrip-panel.jpg` come from its `docs/images/head.png` and `controller.png` (2026-12-30); copy them again when those change.
 - Product work stays in its repo: CMDMX (VS8-02, BRD-20..25: app icon, favicons, README lockup), CMVERSE. The site
   wants from CMDMX's session: a screenshot of Easy mode, and a console and 3D view of the same cue side by side.

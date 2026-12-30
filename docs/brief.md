@@ -176,7 +176,7 @@ Round 1: https://claude.ai/artifact/CKMogNjiRHArS31iCvjvuH. Not chosen: A, the l
   repository (`ofl/fragmentmono`, version 1.011, SIL OFL) on 2026-12-19.
 
 ## 15. CMGRIP, the camera motion system (owner, 2026-12-30)
-Options: https://claude.ai/artifact/PGKb2pjxDyanmML1DWtNyp. Source: `Aottens/PTZ-DriverBoard`. These rules amend sections 1, 5,
+Options: https://claude.ai/artifact/PGKb2pjxDyanmML1DWtNyp. Source: `Aottens/CMGRIP` (then `PTZ-DriverBoard`). These rules amend sections 1, 5,
 12, 13 and 14 where those say three apps, three cards or three gels.
 - **What it is:** a motorised pan and tilt head for the user's own camera, a desk panel that drives it, and later a
   slider. Named after the grip, the trade that carries and moves the camera.
