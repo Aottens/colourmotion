@@ -18,7 +18,8 @@ that says what it does: two faders, a lens, now and next, the angle a camera tur
 ## Files
 
 - `masters/`: every mark in colour, ink (`-ink`) and white (`-paper`), a 16 px cut (`-16`), wordmarks, lockups long
-  and short, an icon SVG, a 1024 px PNG and an `.icns` per product; `cmverse-social-preview.png` and `cmgrip-social-preview.png` are the GitHub social previews.
+  and short, an icon SVG, a 1024 px PNG and an `.icns` per product; `cmverse-social-preview.png` and `cmgrip-social-preview.png` are the GitHub social previews,
+  `colourmotion-avatar-1024.png` the profile picture (Ko-fi).
 - `scripts/`: the geometry (`gen.py`), the wordmarks set from the font (`wordmark.py`), the GitHub social
   previews (`social.py`), the book (`book.py`), the website (`site.py`).
 - `site/`: the website for colourmotion.nl, made by `site.py`; only `site/img/` (the products' own pictures) is put there by hand.

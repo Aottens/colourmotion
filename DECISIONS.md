@@ -6,6 +6,17 @@ Newest at top. Each entry: date, decision, alternatives, why, reversal trigger. 
 
 ---
 
+## 2026-12-30 — A coffee link: Ko-fi on the repos and the site (owner)
+
+**Decision:** People can tip the maker at ko-fi.com/colourmotion. GitHub's own Sponsor button points there on the family's
+repos (CMDMX, CMVERSE, CMGRIP, colourmotion), and the footer of the site and the holding page says "Buy me a coffee":
+a plain link, no widget or script of Ko-fi. One-off tips only are asked for: no membership, no shop.
+**Alternatives:** GitHub Sponsors (a giver needs a GitHub account); Buy Me a Coffee; both platforms side by side.
+**Why:** people who run light often have no GitHub account. The link says nothing about price or licence, which are open.
+**Reversal trigger:** the apps get a price; or Ko-fi starts to take a share of tips.
+
+---
+
 ## 2026-12-30 — CMGRIP: the motion system joins the family with one card (owner)
 
 **Decision:** The motorised camera head, its desk panel and the coming slider are one member of the family, CMGRIP, with

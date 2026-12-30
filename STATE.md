@@ -15,6 +15,9 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
   Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
   folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
   their own A records; the MX points at `mail`. Server details are not written in this repo.
+- Tips go to ko-fi.com/colourmotion (owner, 2026-12-30). The link is in the footer of the site and the holding page in
+  this repo; the live holding page does not have it yet. This repo has GitHub's Sponsor button (`.github/FUNDING.yml`);
+  CMDMX, CMVERSE and CMGRIP do not yet. The profile picture is `masters/colourmotion-avatar-1024.png`, by `gen.py`.
 - CMGRIP's GitHub social preview is live (owner, 2026-12-30): `masters/cmgrip-social-preview.png`.
 - CMVERSE's GitHub social preview is live (owner, 2026-12-22): `masters/cmverse-social-preview.png` (1280 × 640), by `scripts/social.py`
   in the layout of CMDMX's own (lockup at 60 % of the width, on paper).
@@ -28,6 +31,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 4. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
+- The holding page with the coffee link: the word to put it live. The Sponsor button for the three product repos: one
+  shared `Aottens/.github` repository, or a PR in each.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
   `docs/interview.md` (copy page: https://claude.ai/artifact/QoxMXXicGaE5E7cVzKLQj6). The owner brings back the
   "oogst"; the copywriter turns it into English. Why: the site read as "too AI"

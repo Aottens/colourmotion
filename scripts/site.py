@@ -11,6 +11,7 @@ OUT = os.path.join(ROOT, "site")
 r = lambda f: open(os.path.join(M, f)).read().strip()
 P, INK = gen.PAPER, gen.INK
 GH = "https://github.com/Aottens/"
+COFFEE = '<a href="https://ko-fi.com/colourmotion">Buy me a coffee</a>'  # a plain link: no Ko-fi widget or script
 DL, MANUAL = GH + "CMDMX/releases/latest", "https://aottens.github.io/CMDMX/manual/"
 
 
@@ -162,7 +163,7 @@ BTNS = lambda a: ("".join(f'<a class="btn{" f" if i == 0 else ""}" href="{u}">{t
 
 def page(fn, title, desc, body, cur=None):
     nav = "".join(f'<a href="{a["k"]}.html"{" aria-current=page" if a["k"] == cur else ""}>{a["n"]}</a>' for a in APPS)
-    foot = "".join(f'<a href="{a["k"]}.html">{a["n"]}</a>' for a in APPS) + f'<a href="brand.html">Brand book</a><a href="{GH}">GitHub</a>'
+    foot = "".join(f'<a href="{a["k"]}.html">{a["n"]}</a>' for a in APPS) + f'<a href="brand.html">Brand book</a><a href="{GH}">GitHub</a>{COFFEE}'
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -262,7 +263,7 @@ def placeholder():
 <a class="btn f" href="{GH}">Follow the build on GitHub</a><a class="btn" href="{DL}">Download CMDMX</a><p class="mono" style="margin-top:14px">macOS 14 or later</p></div>
 <div class="mark" role="img" aria-label="{CARDS}">{r("colourmotion.svg")}</div></div></main>
 <section class="apps" aria-label="The products">{apps}</section>
-<footer class="w"><div class="in mono"><span>colourmotion.nl</span></div></footer>
+<footer class="w"><div class="in mono"><span>colourmotion.nl</span>{COFFEE}</div></footer>
 </body></html>""")
 
 if __name__ == "__main__":

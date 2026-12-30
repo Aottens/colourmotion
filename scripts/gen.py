@@ -55,6 +55,17 @@ def write(name, text):
         f.write(text)
 
 
+def avatar(cards):
+    """The maker's profile picture (Ko-fi): the cards on paper, small enough to survive a round crop."""
+    w, side = 18 * len(GEL) - 2, 96
+    assert (w**2 + 24**2) ** 0.5 + 8 <= side, "the cards and their clear space must fit the circle"
+    body = f'<g transform="translate({(side-w)/2-8:g} {side/2-16:g})">{cards}</g>'
+    src = os.path.join(OUT, "colourmotion-avatar.svg")
+    write("colourmotion-avatar.svg", svg(body, "none", f"0 0 {side} {side}", PAPER))
+    subprocess.run(["qlmanage", "-t", "-s", "1024", "-o", OUT, src], check=True, capture_output=True)
+    os.rename(src + ".png", os.path.join(OUT, "colourmotion-avatar-1024.png"))
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
@@ -72,6 +83,7 @@ def main():
     write("colourmotion.svg", svg(row([(a, GEL[a]) for a in GEL]), "none", vb))
     write("colourmotion-ink.svg", svg(row([(a, INK) for a in GEL]), "none", vb))
     write("colourmotion-paper.svg", svg(row([(a, PAPER) for a in GEL]), "none", vb))
+    avatar(row([(a, GEL[a]) for a in GEL]))
     # .icns from the icon SVG: Quick Look renders 1024, sips scales, iconutil packs
     for app in GEL:
         src = os.path.join(OUT, f"{app}-icon.svg")
