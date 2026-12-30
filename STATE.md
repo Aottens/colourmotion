@@ -10,8 +10,8 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 - Phase 7 has begun. The website is built as B, the swatch book (owner, 2026-12-19; brief section 14; preview:
   https://claude.ai/artifact/K9BL7VP7vYRQHdd1QjpgNU): six static
   pages in `site/`, made by `scripts/site.py` through `./build.sh`. Not live yet.
-- colourmotion.nl shows the holding page (`placeholder/`, built by `site.py`) from 2026-12-20: the version with three
-  cards. The one with CMGRIP is built and not live. It is served by the
+- colourmotion.nl shows the holding page (`placeholder/`, built by `site.py`) from 2026-12-20, and
+  the version with CMGRIP from 2026-12-30. It is served by the
   Caddy of the owner's Hetzner server (the Sovrio stack: its own block in that repo's Caddyfile, its own read-only
   folder), copied there by hand with rsync. The mail and the other host names (slider, ftp) stay on the old host, by
   their own A records; the MX points at `mail`. Server details are not written in this repo.
@@ -27,8 +27,6 @@ The handoff: what is true now, what is next, what waits for the owner. Rewrite i
 4. A dark version of the site, if the owner wants one (the pages are light only now).
 
 ## Waiting on the owner
-- A yes to put the new holding page, with CMGRIP, on colourmotion.nl
-  (view: https://claude.ai/artifact/PMgZdw3Uqaoyuhb2H1EmGS).
 - The new name of the repository `Aottens/PTZ-DriverBoard`: CMGRIP is proposed. The site links to the old name; GitHub
   forwards it after a rename.
 - The owner's own words for the copy: an interview by voice on Tuesday 2026-12-22, in the car, with the prompt in
