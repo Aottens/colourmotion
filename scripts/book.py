@@ -6,12 +6,14 @@ O = gen.OUT
 r = lambda f: open(os.path.join(O, f)).read()
 P, INK, DK = gen.PAPER, gen.INK, "#24282b"
 APPS = [("cmdmx", "CMDMX", "L115 Peacock Blue", "the console"), ("cmdmxviz", "CMDMXVIZ", "L132 Medium Blue", "the visualiser"),
-        ("cmverse", "CMVERSE", "L128 Bright Pink", "the presentation app")]
+        ("cmverse", "CMVERSE", "L128 Bright Pink", "the presentation app"),
+        ("cmgrip", "CMGRIP", "L101 Yellow", "the camera motion system")]
+# from a LEE xy: the hue in linear sRGB (negatives clipped), chroma to the edge of sRGB, at most 0.06 / 0.16 / 0.12
 # tint (areas behind ink), gel (marks, fills with ink labels), deep (fills behind paper text); OKLCH L 0.93 / 0.6 / 0.35
 STEPS = {"cmdmx": ("#c2f5e0", "#039773", "#014634"), "cmdmxviz": ("#d4ebff", "#0287d1", "#003e64"),
-         "cmverse": ("#ffdfe2", "#cd4f68", "#6a142a")}
-TD = {"cmdmx": (16.0, 9.5), "cmdmxviz": (15.7, 9.8), "cmverse": (15.5, 10.5)}  # tint on ink, deep on paper
-CR = {"cmdmx": (3.24, 5.21, 4.02), "cmdmxviz": (3.41, 4.95, 3.81), "cmverse": (3.74, 4.51, 3.48)}  # on paper, ink, dark
+         "cmverse": ("#ffdfe2", "#cd4f68", "#6a142a"), "cmgrip": ("#ffe3bd", "#aa7403", "#503401")}
+TD = {"cmdmx": (16.0, 9.5), "cmdmxviz": (15.7, 9.8), "cmverse": (15.5, 10.5), "cmgrip": (15.6, 10.0)}  # tint on ink, deep on paper
+CR = {"cmdmx": (3.24, 5.21, 4.02), "cmdmxviz": (3.41, 4.95, 3.81), "cmverse": (3.74, 4.51, 3.48), "cmgrip": (3.53, 4.78, 3.69)}  # on paper, ink, dark
 
 
 def svg32(body, bg=None, size=None):
@@ -54,7 +56,7 @@ header,section{{padding:clamp(28px,5vw,64px) max(5vw,16px)}}section{{border-top:
 h2{{font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 12px}}h3{{font-weight:600;font-size:20px;margin:26px 0 8px}}
 p,li{{max-width:68ch}}.lede{{font-size:20px;color:#55585b}}.mono,code,td.n{{font-family:"Fragment Mono",monospace;font-size:.92em}}
 .num{{font-family:"Fragment Mono",monospace;color:#55585b;font-size:15px;margin-bottom:6px}}
-.row{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}}
+.row{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}}
 .tile{{border-radius:6px;padding:16px}}.tile svg{{display:block;width:100%;height:auto}}
 .lk{{border-radius:6px;padding:20px 22px;margin-bottom:10px}}.lk svg{{display:block;height:clamp(60px,9vw,104px);width:auto;max-width:100%}}
 .two{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}}@media(max-width:760px){{.two{{grid-template-columns:1fr}}}}
@@ -89,26 +91,27 @@ def page():
         f'<td class="n">{CR[a][0]} · {CR[a][1]} · {CR[a][2]}</td><td class="n">{TD[a][0]} · {TD[a][1]}</td></tr>' for a, w, n, _ in APPS)
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colourmotion brand book</title>
-<meta name="claude:search" content="Brand book of Colourmotion and its apps CMDMX, CMDMXVIZ and CMVERSE: the gel-book marks, lockups, LEE gel colours, type, app icons, motion, voice and what not to do.">
+<meta name="claude:search" content="Brand book of Colourmotion, its apps CMDMX, CMDMXVIZ and CMVERSE, and its camera motion system CMGRIP: the gel-book marks, lockups, LEE gel colours, type, app icons, motion, voice and what not to do.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Fragment+Mono&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header><div class="in"><div class="num">Brand book · draft 1 · December 2026</div><h1>Colourmotion</h1>
-<p class="lede">Three apps for light and pictures in a room, on the Mac first: a console, a visualiser and a presentation app. Their marks come from the swatch book every lighting person keeps in a pocket: one LEE gel per app, cut where the app does its work.</p>
+<header><div class="in"><div class="num">Brand book · draft 2 · December 2026</div><h1>Colourmotion</h1>
+<p class="lede">Tools for light, pictures and cameras in a room: a console, a visualiser and a presentation app, on the Mac first, and a motion system for cameras. Their marks come from the swatch book every lighting person keeps in a pocket: one LEE gel per product, cut where it does its work.</p>
 <div class="lk" style="background:{P};padding-left:0">{r("lockup-colourmotion.svg")}</div></div></header>
 
 <section><div class="in"><div class="num">01</div><h2>The marks</h2>
-<p>Each app is one gel swatch with one cut. The cut says what the app does: two faders at a level, a lens, the picture now and the next one. The gel is the second signal, never the only one: in one colour the three still differ.</p>
+<p>Each product is one gel swatch with one cut. The cut says what it does: two faders at a level, a lens, the picture now and the next one, the angle a camera turns through. The gel is the second signal, never the only one: in one colour the four still differ.</p>
+<p>CMGRIP is a system of devices with one mark. The devices are named after it in plain words: CMGRIP Head, CMGRIP Panel, CMGRIP Slider. They get no card, gel or lockup of their own.</p>
 <div class="row">{fam}</div><div class="row" style="margin-top:14px">{famd}</div>
 <div class="two" style="margin-top:28px"><div>{svg32(grid() + mark("cmdmx", STEPS["cmdmx"][1]), P)}<p class="mono" style="font-size:13px">32 grid · card 16 × 24 at (8, 4), r 2 · dashed: clear space</p></div>
 <div><h3>Construction</h3><ul>
 <li>A 32 grid in even units, so every edge lands on a whole pixel at 16, 32 and 64 px; use those sizes where you can.</li>
 <li>The card is 16 × 24 at (8, 4) with corner radius 2. The rivet hole, Ø 2 at (11, 6), hangs it on its pin.</li>
-<li>CMDMX: two slots 4 × 16 at (10, 10) and (18, 10), knobs 4 × 2 at (10, 16) and (18, 20).<br>CMDMXVIZ: a lens Ø 12 at (16, 14).<br>CMVERSE: the picture 12 × 6 at (10, 8), the next one 6 × 4 at (10, 16).</li>
+<li>CMDMX: two slots 4 × 16 at (10, 10) and (18, 10), knobs 4 × 2 at (10, 16) and (18, 20).<br>CMDMXVIZ: a lens Ø 12 at (16, 14).<br>CMVERSE: the picture 12 × 6 at (10, 8), the next one 6 × 4 at (10, 16).<br>CMGRIP: a quarter disc, radius 12, centre (10, 22), the arc up and to the right.</li>
 <li>Cuts are holes: whatever is behind the mark shows through.</li>
 <li>Clear space: 4 units on every side of the card, a quarter of its width. Nothing enters it.</li></ul>
 <h3>Sizes</h3><ul>
 <li>Sizes count the 32-grid square, not the card. Its edges sit on even units: whole pixels at every multiple of 16 px. The rivet's top and bottom sit on odd units: sharp at multiples of 32 px, half a pixel soft at 48 px, which is accepted. From 32 px with the rivet; at 24 px it is 1.5 px across and drops. Smallest: 16 px.</li>
-<li>Colourmotion from 48 px is the three cards in a row, 2 units apart. Below 48 px it is the blank card in ink with its own maker hole, Ø 4 at (12, 8): at 16 px each app has a cut and no hole, the maker a hole and no cut.</li></ul></div></div>
+<li>Colourmotion from 48 px is the four cards in a row, 2 units apart. Below 48 px it is the blank card in ink with its own maker hole, Ø 4 at (12, 8): at 16 px each product has a cut and no hole, the maker a hole and no cut.</li></ul></div></div>
 <h3>At size</h3>{sizes(P, "")}<div style="height:10px"></div>{sizes(DK, "p")}</div></section>
 
 <section><div class="in"><div class="num">02</div><h2>Lockups</h2>
@@ -129,9 +132,9 @@ def page():
 <div class="tile" style="background:{P};border:1px solid #d9d8d1;color:#55585b"><b>Quiet text</b><br><code>#55585b</code> on white 6.3 : 1<br><code>#b4b0a8</code> on dark 6.9 : 1</div></div>
 <h3>Rules</h3><ul>
 <li>A gel is a fill with a label, never the colour of text. Labels on a gel are ink (L128 is the tightest at 4.5 : 1).</li>
-<li>In a product view (an app's window, its icon, its page) at most two gels; the Colourmotion mark, its pages and this book show all three.</li>
+<li>In a product view (an app's window, its icon, its page) at most two gels; the Colourmotion mark, its pages and this book show all four.</li>
 <li>Where two gels overlap, they multiply, as stacked filters do. Never a gradient between them.</li>
-<li>One app, one gel: CMDMX L115, CMDMXVIZ L132, CMVERSE L128. A page about one app uses its gel and nothing else. Call a colour by its gel number; LEE's names (Peacock Blue reads green-teal on screen) are the filters' names, not descriptions.</li>
+<li>One product, one gel: CMDMX L115, CMDMXVIZ L132, CMVERSE L128, CMGRIP L101 for all its devices. A page about one product uses its gel and nothing else. Call a colour by its gel number; LEE's names (Peacock Blue reads green-teal on screen, Yellow reads ochre) are the filters' names, not descriptions.</li>
 <li>A mark sits on light-table white, ink or the dark ground. On a photo or a colour, put it on a plate of one of those, with its clear space.</li>
 <li>Warnings, errors and selection in the apps use the platform's system colours; the brand has no red of its own.</li></ul>
 </div></section>
@@ -145,7 +148,7 @@ def page():
 </div></section>
 
 <section><div class="in"><div class="num">05</div><h2>App icons</h2>
-<p>The icon is the mark on light-table white, flat: a background and one shape, so the same SVG makes today's <code>.icns</code> (<code>iconutil</code>, part of macOS) and a layered <code>.icon</code> later. macOS lays its own shape, glass and shadow over it; nothing of that is drawn in.</p>
+<p>The icon is the mark on light-table white, flat: a background and one shape, so the same SVG makes today's <code>.icns</code> (<code>iconutil</code>, part of macOS) and a layered <code>.icon</code> later. macOS lays its own shape, glass and shadow over it; nothing of that is drawn in. CMGRIP has no app: its square is for a profile picture or a page icon.</p>
 <div class="row">{''.join(f'<div class="tile" style="padding:0">{r(f"{a}-icon.svg").replace("<svg ", "<svg class=icon ")}</div>' for a, *_ in APPS)}</div>
 </div></section>
 
@@ -164,7 +167,7 @@ def page():
 <section><div class="in"><div class="num">08</div><h2>Not like this</h2><div class="dg">{''.join(dont(t, b) for t, b in DONTS)}</div></div></section>
 
 <section><div class="in"><div class="num">09</div><h2>Files</h2>
-<p>Each mark comes in colour, ink and white (<code>-ink</code>, <code>-paper</code>), with a 16 px cut without rivet (<code>-16</code>); lockups long and short; an icon SVG and <code>.icns</code> per app. Everything is built by <code>build.sh</code> from the numbers on this page, so a change happens in one place.</p></div></section>
+<p>Each mark comes in colour, ink and white (<code>-ink</code>, <code>-paper</code>), with a 16 px cut without rivet (<code>-16</code>); lockups long and short; an icon SVG and <code>.icns</code> per product. Everything is built by <code>build.sh</code> from the numbers on this page, so a change happens in one place.</p></div></section>
 <script>
 document.getElementById('play').onclick=()=>{{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.getElementById('g2').animate([{{transform:'none'}},{{transform:'translateX(-130px)',offset:.35}},{{transform:'translateX(-130px)',offset:.65}},{{transform:'none'}}],{{duration:2400,easing:'linear'}})}};
