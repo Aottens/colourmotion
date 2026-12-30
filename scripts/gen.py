@@ -4,13 +4,14 @@ import os, subprocess, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "masters")
 PAPER, INK = "#f1f0ea", "#0e0e10"
-GEL = {"cmdmx": "#039773", "cmdmxviz": "#0287d1", "cmverse": "#cd4f68"}
+GEL = {"cmdmx": "#039773", "cmdmxviz": "#0287d1", "cmverse": "#cd4f68", "cmgrip": "#aa7403"}
 CARD = (8, 4, 16, 24, 2)
 RIVET = (11, 6, 1)
-HOLES = {  # rects (x, y, w, h) and circles (cx, cy, r)
+HOLES = {  # rects (x, y, w, h), circles (cx, cy, r) and quarter discs (cx, cy, r), the arc up and to the right
     "cmdmx": [("r", 10, 10, 4, 6), ("r", 10, 18, 4, 8), ("r", 18, 10, 4, 10), ("r", 18, 22, 4, 4)],
     "cmdmxviz": [("c", 16, 14, 6)],
     "cmverse": [("r", 10, 8, 12, 6), ("r", 10, 16, 6, 4)],
+    "cmgrip": [("q", 10, 22, 12)],
     "colourmotion-small": [("c", 12, 8, 2)],
 }
 # B: every cut inside one field, 12 x 12 at (10, 10), centred on the card
@@ -31,6 +32,9 @@ def hole(s):
     if s[0] == "c":
         _, cx, cy, r = s
         return f"M{cx-r} {cy}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z"
+    if s[0] == "q":
+        _, cx, cy, r = s
+        return f"M{cx} {cy}V{cy-r}A{r} {r} 0 0 1 {cx+r} {cy}Z"
     _, x, y, w, h = s
     return f"M{x} {y}h{w}v{h}h{-w}Z"
 
@@ -62,11 +66,12 @@ def main():
         write(f"{app}-icon.svg", svg(card_path(app, True), col, bg=PAPER))  # flat: background plus one shape
     write("colourmotion-small.svg", svg(card_path("colourmotion-small", False), INK))
     write("colourmotion-small-paper.svg", svg(card_path("colourmotion-small", False), PAPER))
-    # the maker mark from 64 px: the three cards side by side, 2 units apart
+    # the maker mark from 48 px: the cards side by side, 2 units apart
+    vb = f"8 4 {18*len(GEL)-2} 24"
     row = lambda fills: "".join(f'<g fill="{f}">{card_path(a, True, i*18)}</g>' for i, (a, f) in enumerate(fills))
-    write("colourmotion.svg", svg(row([(a, GEL[a]) for a in GEL]), "none", "8 4 52 24"))
-    write("colourmotion-ink.svg", svg(row([(a, INK) for a in GEL]), "none", "8 4 52 24"))
-    write("colourmotion-paper.svg", svg(row([(a, PAPER) for a in GEL]), "none", "8 4 52 24"))
+    write("colourmotion.svg", svg(row([(a, GEL[a]) for a in GEL]), "none", vb))
+    write("colourmotion-ink.svg", svg(row([(a, INK) for a in GEL]), "none", vb))
+    write("colourmotion-paper.svg", svg(row([(a, PAPER) for a in GEL]), "none", vb))
     # .icns from the icon SVG: Quick Look renders 1024, sips scales, iconutil packs
     for app in GEL:
         src = os.path.join(OUT, f"{app}-icon.svg")
@@ -85,7 +90,7 @@ def main():
 
 def page():
     """A review page with both cut sets inline, light and dark, large, 32 and 16 px."""
-    apps = list(GEL)
+    apps = [a for a in GEL if a in HOLES_B]  # the round of December 19, before CMGRIP
     def fam(hs, ground, mono, size=None):
         wh = f' width="{size}" height="{size}"' if size else ''
         return "".join(f'<svg viewBox="0 0 32 32"{wh}><rect width="32" height="32" fill="{ground}"/>'
@@ -107,7 +112,7 @@ h2{{font-size:26px;margin:36px 0 6px}}p{{max-width:68ch}}.big{{display:grid;grid
 <h1>De masters, ronde 2</h1><p>De gekozen uitsneden als echte bestanden: gaten in de kaart (geen witte vlakken erop), op een raster van 32. Uit dezelfde SVG komt per app een <code>.icns</code>. Getest: of de uitsneden rustiger staan in één veld van 12 × 12 midden in de kaart (B). Dat is niet zo; A blijft.</p>
 {block("A · Zoals gekozen: de masters", HOLES, "CMVERSE zit hoog in de kaart, CMDMX laag, het lensgat ertussen. Elk teken is apart in balans; naast elkaar springen de uitsneden iets op en neer.")}
 {block("B · Eén veld van 12 × 12, afgewezen", HOLES_B, "De drie staan op één lijn, maar in 12 eenheden komen de faderknoppen dicht bij de uiteinden en leest CMDMX als 'i!'. Te hoge prijs.")}
-<h2>Colourmotion</h2><p>Vanaf 64 px de drie kaarten naast elkaar (hier met de uitsneden van A); op 16 en 32 px het lege staal.</p>
+<h2>Colourmotion</h2><p>Vanaf 48 px de kaarten naast elkaar; daaronder het lege staal.</p>
 <div class="maker">{maker}{small}</div></main></body></html>"""
     with open(os.path.join(OUT, "index.html"), "w") as f:
         f.write(html)

@@ -68,7 +68,7 @@ def lockup(name, mark_body, bold, light, word, ink, byline=True):
 def main(ttf):
     bold, light = load(ttf, 800), load(ttf, 600)
     out = gen.OUT
-    words = {"cmdmx": "CMDMX", "cmdmxviz": "CMDMXVIZ", "cmverse": "CMVERSE"}
+    words = {"cmdmx": "CMDMX", "cmdmxviz": "CMDMXVIZ", "cmverse": "CMVERSE", "cmgrip": "CMGRIP"}
     for app, word in words.items():
         d, w = setline(bold, word, 10, 0, 10)
         for suf, ink in (("", gen.INK), ("-paper", gen.PAPER)):
@@ -79,15 +79,16 @@ def main(ttf):
             open(os.path.join(out, f"lockup-{app}-short{suf}.svg"), "w").write(lockup(app, mark, bold, light, word, ink, False))
             mark16 = f'<g fill="{gen.GEL[app]}">{gen.card_path(app, False)}</g>'  # below 32 px high: no rivet
             open(os.path.join(out, f"lockup-{app}-short-16{suf}.svg"), "w").write(lockup(app, mark16, bold, light, word, ink, False))
-    # the maker: three cards, then Colourmotion at the cards' height
+    # the maker: the cards, then Colourmotion at the cards' height, 6 units from the last one
+    x = 12 + 18 * len(gen.GEL)
     d, w = setline(light, "Colourmotion", 9, 0, 9)
     for suf, ink in (("", gen.INK), ("-paper", gen.PAPER)):
         open(os.path.join(out, f"wordmark-colourmotion{suf}.svg"), "w").write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -0.5 {w:.2f} 12"><path fill="{ink}" d="{d}"/></svg>\n')
         cards = "".join(f'<g fill="{gen.GEL[a]}">{gen.card_path(a, True, i*18)}</g>' for i, a in enumerate(gen.GEL))
-        dd, ww = setline(light, "Colourmotion", 9, 66, 20.5)
+        dd, ww = setline(light, "Colourmotion", 9, x, 20.5)
         open(os.path.join(out, f"lockup-colourmotion{suf}.svg"), "w").write(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 {62+ww+4:.2f} 32">{cards}<path fill="{ink}" d="{dd}"/></svg>\n')
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 {x+ww:.2f} 32">{cards}<path fill="{ink}" d="{dd}"/></svg>\n')
 
 
 if __name__ == "__main__":
@@ -97,23 +98,23 @@ if __name__ == "__main__":
     for f in fs:
         assert "<path" in open(os.path.join(gen.OUT, f)).read(), f
         ET.parse(os.path.join(gen.OUT, f))
-    assert len(fs) == 28, len(fs)
+    assert len(fs) == 8 * len(gen.GEL) + 4, len(fs)
     print("ok", len(fs), "wordmarks and lockups")
 
 
 def page():
     """Review page: lockups and wordmarks on light and dark, large and small."""
     r = lambda f: open(os.path.join(gen.OUT, f)).read()
-    apps = ["cmdmx", "cmdmxviz", "cmverse", "colourmotion"]
+    apps = ["cmdmx", "cmdmxviz", "cmverse", "cmgrip", "colourmotion"]
     rows = lambda suf, bg: "".join(f'<div class="lk" style="background:{bg}">{r(f"lockup-{a}{suf}.svg")}</div>' for a in apps)
     small = lambda suf, bg: f'<div class="sm" style="background:{bg}">' + "".join(
-        f'<span style="height:{h}px">{r(f"lockup-{a}{k}{suf}.svg")}</span>' for a in apps[:3] for h, k in ((32, "-short"), (20, "-short-16"))) + "</div>"
+        f'<span style="height:{h}px">{r(f"lockup-{a}{k}{suf}.svg")}</span>' for a in apps[:-1] for h, k in ((32, "-short"), (20, "-short-16"))) + "</div>"
     html = f"""<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gelboek woordmerken, ronde 2</title><style>body{{margin:0;background:{gen.PAPER};color:{gen.INK};font:16px/1.55 system-ui,sans-serif}}
 main{{max-width:1000px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}}h1{{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 12px}}
 h2{{font-size:22px;margin:32px 0 8px}}p{{max-width:68ch}}.lk{{padding:18px 20px;border-radius:6px;margin-bottom:8px}}.lk svg{{height:clamp(64px,10vw,110px);width:auto;max-width:100%;display:block}}
 .sm{{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:16px;border-radius:6px;margin-bottom:8px}}.sm span{{display:block}}.sm svg{{height:100%;width:auto;display:block}}</style></head><body><main>
-<h1>Woordmerken en lockups</h1><p>De app-namen in Schibsted Grotesk 800 als paden, gespatieerd met 2 % van de em en gekernd uit het lettertype zelf; "by Colourmotion" in 600. Tussen kaart en naam 6 eenheden; naam (hoofdletters 9 hoog), 3,5 ruimte en regel (4,5) staan samen precies midden naast de kaart. Colourmotion volgt dezelfde regels, in 600 en in gewone kast: de maker, geen vierde product. Een bewuste keuze: de letters zijn het lettertype zoals het is, gezet en gekernd; het teken draagt de identiteit, de letters doen niets eigens.</p>
+<h1>Woordmerken en lockups</h1><p>De app-namen in Schibsted Grotesk 800 als paden, gespatieerd met 2 % van de em en gekernd uit het lettertype zelf; "by Colourmotion" in 600. Tussen kaart en naam 6 eenheden; naam (hoofdletters 9 hoog), 3,5 ruimte en regel (4,5) staan samen precies midden naast de kaart. Colourmotion volgt dezelfde regels, in 600 en in gewone kast: de maker, geen product. Een bewuste keuze: de letters zijn het lettertype zoals het is, gezet en gekernd; het teken draagt de identiteit, de letters doen niets eigens.</p>
 <h2>Licht</h2>{rows("", gen.PAPER)}<h2>Donker</h2>{rows("-paper", "#24282b")}
 <h2>Kort: 32 en 20 px hoog</h2>{small("", gen.PAPER)}{small("-paper", "#24282b")}
 <p>De regel is 4,5/32 van de hoogte: op 48 px 6,75 px, daaronder te klein. Onder 48 px hoog dus de korte lockup, alleen de naam; de kaart volgt de regel van het teken (klinknagel vanaf 32 px).</p></main></body></html>"""
