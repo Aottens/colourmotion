@@ -82,9 +82,9 @@ APPS = [
     dict(k="cmgrip", n="CMGRIP", w="the camera motion system", s="Being built",
          p="A motorised head for the camera you already have, and a panel to drive it. A slider comes later.",
          t="A motorised head turns and tilts the camera you already have. A desk panel drives it, by joystick or from presets. A slider comes later.",
-         a=[("Follow CMGRIP on GitHub", GH + "PTZ-DriverBoard")],
+         a=[("Follow CMGRIP on GitHub", GH + "CMGRIP")],
          alt="The CMGRIP Head: a round black base with a white line, an arm, and a camera on a tilting disc at its side",
-         cap="CMGRIP Head, drawn from its 3D design. Not a photo.", repo="PTZ-DriverBoard",
+         cap="CMGRIP Head, drawn from its 3D design. Not a photo.", repo="CMGRIP",
          more=[("cmgrip-panel", "The CMGRIP Panel: a screen with the names of four heads, four white head keys, eight preset keys, a joystick and a red STOP key",
                 "CMGRIP Panel, drawn from its 3D design. Not a photo.")],
          feats=[("CMGRIP Head", "Pan and tilt by motor, on a round base with the camera on an arm. A zoom motor follows. "
